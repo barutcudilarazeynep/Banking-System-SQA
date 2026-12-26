@@ -1,0 +1,24 @@
+File 'src/account.c'
+Lines executed:100.00% of 95
+Branches executed:100.00% of 58
+Taken at least once:100.00% of 58
+File 'src/session.c'
+Lines executed:100.00% of 32
+Branches executed:100.00% of 30
+Taken at least once:100.00% of 30
+File 'src/transaction.c'
+Lines executed:100.00% of 118
+Branches executed:100.00% of 93
+Taken at least once:100.00% of 93
+File 'src/validation.c'
+Lines executed:100.00% of 85
+Branches executed:100.00% of 90
+Taken at least once:100.00% of 90
+File 'src/file_io.c'
+Lines executed:93.89% of 180
+Branches executed:100.00% of 186
+Taken at least once:92.47% of 186
+File 'src/main.c'
+Lines executed:99.24% of 132
+Branches executed:100.00% of 96
+Taken at least once:98.96% of 96

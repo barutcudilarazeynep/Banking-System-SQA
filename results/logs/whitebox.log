@@ -1,0 +1,36 @@
+WB-L01 | session_login(&s, &bank, 1, NULL) | expected=0 (0) | actual=0 | PASS
+WB-L02 | session_login(&s, &bank, 1, NULL) | expected=1 (1) | actual=1 | PASS
+WB-L03 | session_login(&s, &bank, 0, NULL) | expected=0 (0) | actual=0 | PASS
+WB-L04 | session_login(&s, &bank, 0, "Ahmet") | expected=0 (0) | actual=0 | PASS
+WB-L05 | session_login(&s, &bank, 0, "Ahmet") | expected=1 (1) | actual=1 | PASS
+WB-L06 | session_login(&s, &bank, 0, "Mehmet") | expected=1 (1) | actual=1 | PASS
+WB-L07 | session_login(&s, &bank, 0, "Nobody") | expected=0 (0) | actual=0 | PASS
+WB-L08 | session_login(&s, &bank, 0, "Ahmet") | expected=0 (0) | actual=0 | PASS
+WB-L09 | session_login(&s, &bank, 0, "Ahmet") | expected=0 (0) | actual=0 | PASS
+WB-F00 | find_account(&bank, "00001") == NULL | expected=1 (1) | actual=1 | PASS
+WB-F01 | find_account(&bank, "00001") == &bank.accounts[0] | expected=1 (1) | actual=1 | PASS
+WB-F02 | find_account(&bank, "00002") == &bank.accounts[1] | expected=1 (1) | actual=1 | PASS
+WB-F03 | find_account(&bank, "00003") == &bank.accounts[2] | expected=1 (1) | actual=1 | PASS
+WB-W01 | withdraw("00001", 100) | expected=TX_NOT_LOGGED_IN (1) | actual=1 | PASS
+WB-W02 | withdraw("00001", 0) | expected=TX_BAD_AMOUNT (2) | actual=2 | PASS
+WB-W03 | withdraw("00001", 100) | expected=TX_HISTORY_FULL (12) | actual=12 | PASS
+WB-W04 | withdraw("99999", 100) | expected=TX_NOT_FOUND (5) | actual=5 | PASS
+WB-W05 | withdraw("00002", 100) | expected=TX_NOT_OWNER (6) | actual=6 | PASS
+WB-W06 | withdraw("00001", 100) | expected=TX_NEW_ACCOUNT (7) | actual=7 | PASS
+WB-W07 | withdraw("00001", 100) | expected=TX_DISABLED (8) | actual=8 | PASS
+WB-W08 | withdraw("00001", 100) | expected=TX_COUNT_MAX (13) | actual=13 | PASS
+WB-W09 | withdraw("00001", LIMIT_WITHDRAWAL + 1) | expected=TX_LIMIT (9) | actual=9 | PASS
+WB-W10 | withdraw("00001", 100) | expected=TX_INSUFFICIENT (10) | actual=10 | PASS
+WB-W11 | withdraw("00001", 100) | expected=TX_OK (0) | actual=0 | PASS
+WB-W12 | s.withdrawn | expected=100 (100) | actual=100 | PASS
+WB-W13 | do_withdrawal(&bank, &s, "Ahmet", "00001", LIMIT_WITHDRAWAL + 1) | expected=TX_OK (0) | actual=0 | PASS
+WB-W14 | s.withdrawn | expected=0 (0) | actual=0 | PASS
+WB-C01 | do_paybill(&bank, &s, NULL, "00001", "EC", 100) | expected=TX_OK (0) | actual=0 | PASS
+WB-C02 | do_paybill(&bank, &s, NULL, "00001", "CQ", 100) | expected=TX_OK (0) | actual=0 | PASS
+WB-C03 | do_paybill(&bank, &s, NULL, "00001", "FI", 100) | expected=TX_OK (0) | actual=0 | PASS
+WB-C04 | do_paybill(&bank, &s, NULL, "00001", "XX", 100) | expected=TX_BAD_COMPANY (3) | actual=3 | PASS
+WB-U01 | can_use_account(&s, &bank.accounts[0], NULL) | expected=0 (0) | actual=0 | PASS
+WB-U02 | can_use_account(&s, NULL, NULL) | expected=0 (0) | actual=0 | PASS
+WB-U03 | can_use_account(&s, &bank.accounts[0], NULL) | expected=0 (0) | actual=0 | PASS
+WB-U04 | can_use_account(&s, &bank.accounts[0], NULL) | expected=1 (1) | actual=1 | PASS
+TOTAL pass=35 fail=0

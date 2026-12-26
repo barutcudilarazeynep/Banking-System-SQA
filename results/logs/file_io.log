@@ -1,0 +1,83 @@
+F01 | load_accounts(&bank, "t_missing.csv", &line) | expected=FILE_OPEN_ERROR (1) | actual=1 | PASS
+F02 | load("") | expected=FILE_BAD_HEADER (2) | actual=2 | PASS
+F03 | load("id,owner\n") | expected=FILE_BAD_HEADER (2) | actual=2 | PASS
+F04 | load(H) | expected=FILE_OK (0) | actual=0 | PASS
+F05 | bank.account_count | expected=0 (0) | actual=0 | PASS
+F06 | load(H "00001,Ali,A,0.00,SP,0\n00002,Veli,D,99999.99,NP,7\n") | expected=FILE_OK (0) | actual=0 | PASS
+F07 | bank.accounts[1].balance | expected=9999999 (9999999) | actual=9999999 | PASS
+F08 | bank.accounts[1].status | expected=STATUS_DISABLED (1) | actual=1 | PASS
+F09 | bank.accounts[1].plan | expected=PLAN_NP (1) | actual=1 | PASS
+F10 | bank.accounts[1].transaction_count | expected=7 (7) | actual=7 | PASS
+F11 | load("account_id,owner,status,balance,plan,transaction_count\r\n00001,Ali,A,1.00,SP,0\r\n") | expected=FILE_OK (0) | actual=0 | PASS
+F12 | load(H "00001,Ali,A,1.00,SP,0") | expected=FILE_OK (0) | actual=0 | PASS
+F13 | load_accounts(&bank, ".", &line) != FILE_OK | expected=1 (1) | actual=1 | PASS
+F20 | load(H "00000,Ali,A,1.00,SP,0\n") | expected=FILE_BAD_RECORD (3) | actual=3 | PASS
+F21 | load(H "00001, ,A,1.00,SP,0\n") | expected=FILE_BAD_RECORD (3) | actual=3 | PASS
+F22 | load(H "00001,Ali,X,1.00,SP,0\n") | expected=FILE_BAD_RECORD (3) | actual=3 | PASS
+F23 | load(H "00001,Ali,A,100000.00,SP,0\n") | expected=FILE_BAD_RECORD (3) | actual=3 | PASS
+F24 | load(H "00001,Ali,A,1.0,SP,0\n") | expected=FILE_BAD_RECORD (3) | actual=3 | PASS
+F25 | load(H "00001,Ali,A,1,SP,0\n") | expected=FILE_BAD_RECORD (3) | actual=3 | PASS
+F26 | load(H "00001,Ali,A,abc,SP,0\n") | expected=FILE_BAD_RECORD (3) | actual=3 | PASS
+F27 | load(H "00001,Ali,A,ab.cd,SP,0\n") | expected=FILE_BAD_RECORD (3) | actual=3 | PASS
+F28 | load(H "00001,Ali,A,1.00,XX,0\n") | expected=FILE_BAD_RECORD (3) | actual=3 | PASS
+F29 | load(H "00001,Ali,A,1.00,SP,-1\n") | expected=FILE_BAD_RECORD (3) | actual=3 | PASS
+F30 | load(H "00001,Ali,A,1.00,SP,\n") | expected=FILE_BAD_RECORD (3) | actual=3 | PASS
+F31 | load(H "00001,Ali,A,1.00,SP,1000000000\n") | expected=FILE_BAD_RECORD (3) | actual=3 | PASS
+F32 | load(H "00001,Ali,A,1.00,SP\n") | expected=FILE_BAD_RECORD (3) | actual=3 | PASS
+F33 | load(H "00001,Ali,A,1.00,SP,0,x\n") | expected=FILE_BAD_RECORD (3) | actual=3 | PASS
+F34 | load(H "\n") | expected=FILE_BAD_RECORD (3) | actual=3 | PASS
+F35 | load(H "00001,Ali,A,1.00,SP,0\n00001,Veli,A,1.00,SP,0\n") | expected=FILE_DUPLICATE (4) | actual=4 | PASS
+F36 | line | expected=3 (3) | actual=3 | PASS
+F37 | bank.account_count | expected=0 (0) | actual=0 | PASS
+F38 | load(longline) | expected=FILE_BAD_RECORD (3) | actual=3 | PASS
+F39 | load_accounts(&bank, "t_acc.csv", &line) | expected=FILE_BAD_RECORD (3) | actual=3 | PASS
+F40 | save_files(&bank, "t_acc.csv", "t_trx.csv") | expected=FILE_OK (0) | actual=0 | PASS
+F41 | same("t_acc.csv", H "00001,Ahmet,A,1149.85,SP,3\n00002,Mehmet,A,400.00,NP,1\n00003,Ayse,D,50.00,SP,0\n") | expected=1 (1) | actual=1 | PASS
+F42 | same("t_trx.csv", "command,account_id,target_id,owner,amount,company\n" "withdrawal,00001,,,200.00,\ntransfer,00001,00002,,100.00,\npaybill,00001,,,50.00,EC\n") | expected=1 (1) | actual=1 | PASS
+F43 | load_accounts(&bank, "t_acc.csv", &line) | expected=FILE_OK (0) | actual=0 | PASS
+F44 | bank.accounts[0].balance | expected=114985 (114985) | actual=114985 | PASS
+F50 | save_files(&bank, "t_acc.csv", "t_trx.csv") | expected=FILE_OK (0) | actual=0 | PASS
+F51 | same("t_acc.csv", H "00001,Ahmet,A,1149.85,SP,3\n00002,Mehmet,A,400.00,NP,1\n") | expected=1 (1) | actual=1 | PASS
+F52 | same("t_trx.csv", "command,account_id,target_id,owner,amount,company\n" "deposit,00001,,,0.05,\ncreate,00009,,Can,0.00,\ndelete,00003,,,,\ndisable,00002,,,,\nchangeplan,00001,,,,\n") | expected=1 (1) | actual=1 | PASS
+F53 | same("t_trx.csv", "command,account_id,target_id,owner,amount,company\n") | expected=1 (1) | actual=1 | PASS
+F60 | save_files(&bank, "no_dir/a.csv", "t_trx.csv") | expected=FILE_WRITE_ERROR (5) | actual=5 | PASS
+F61 | save_files(&bank, "t_acc.csv", "no_dir/t.csv") | expected=FILE_WRITE_ERROR (5) | actual=5 | PASS
+F63 | save_files(&bank, ".", "t_trx.csv") | expected=FILE_WRITE_ERROR (5) | actual=5 | PASS
+F62 | same("t_acc.csv", H "00001,Ahmet,A,1149.85,SP,3\n00002,Mehmet,A,400.00,NP,1\n") | expected=1 (1) | actual=1 | PASS
+F70 | load(H "00001,Ay\x9F" "e,A,1.00,SP,0\n") | expected=FILE_BAD_RECORD (3) | actual=3 | PASS
+F71 | line | expected=2 (2) | actual=2 | PASS
+F72 | load(H "00001,Ay\xC5\x9F" "e,A,1.00,SP,0\n") | expected=FILE_OK (0) | actual=0 | PASS
+F73 | save_files(&bank, "t_acc.csv", "t_trx.csv") | expected=FILE_OK (0) | actual=0 | PASS
+F74 | same("t_acc.csv", H "00001,Ay\xC5\x9F" "e,A,1.00,SP,0\n") | expected=1 (1) | actual=1 | PASS
+F80 | load(H "00001,Ali,A,1.00,SP,999999999\n") | expected=FILE_OK (0) | actual=0 | PASS
+F81 | save_files(&bank, "t_acc.csv", "t_trx.csv") | expected=FILE_OK (0) | actual=0 | PASS
+F82 | load_accounts(&bank, "t_acc.csv", &line) | expected=FILE_OK (0) | actual=0 | PASS
+F83 | bank.accounts[0].transaction_count | expected=MAX_TX_COUNT (999999999) | actual=999999999 | PASS
+F84 | load(H "00001,Ali,A,1.00,SP,99999999999999999999\n") | expected=FILE_BAD_RECORD (3) | actual=3 | PASS
+F85 | load(H "00001,Ali,A,1.00,SP,12a\n") | expected=FILE_BAD_RECORD (3) | actual=3 | PASS
+F90 | save_files(&bank, "t_acc.csv", "t_trx.csv") | expected=FILE_WRITE_ERROR (5) | actual=5 | PASS
+F91 | save_files(&bank, "t_acc.csv", "t_trx.csv") | expected=FILE_WRITE_ERROR (5) | actual=5 | PASS
+F92 | save_files(&bank, "t_acc.csv", "t_trx.csv") | expected=FILE_WRITE_ERROR (5) | actual=5 | PASS
+F93 | save_files(&bank, "t_acc.csv", "t_trx.csv") | expected=FILE_WRITE_ERROR (5) | actual=5 | PASS
+F94 | same("t_acc.csv", H "00001,Ali,A,1.00,SP,0\n") | expected=1 (1) | actual=1 | PASS
+F112 | load_accounts(&bank, "t_acc.csv", &line) | expected=FILE_OK (0) | actual=0 | PASS
+F95 | load_accounts(NULL, "t_acc.csv", &line) | expected=FILE_OPEN_ERROR (1) | actual=1 | PASS
+F96 | load_accounts(&bank, NULL, &line) | expected=FILE_OPEN_ERROR (1) | actual=1 | PASS
+F97 | load_accounts(&bank, "t_acc.csv", NULL) | expected=FILE_OPEN_ERROR (1) | actual=1 | PASS
+F98 | save_files(NULL, "t_acc.csv", "t_trx.csv") | expected=FILE_WRITE_ERROR (5) | actual=5 | PASS
+F99 | save_files(&bank, NULL, "t_trx.csv") | expected=FILE_WRITE_ERROR (5) | actual=5 | PASS
+F100 | save_files(&bank, "t_acc.csv", NULL) | expected=FILE_WRITE_ERROR (5) | actual=5 | PASS
+F101 | save_files(&bank, "", "t_trx.csv") | expected=FILE_WRITE_ERROR (5) | actual=5 | PASS
+F102 | save_files(&bank, "t_acc.csv", "") | expected=FILE_WRITE_ERROR (5) | actual=5 | PASS
+F103 | save_files(&bank, "t_acc.csv", "t_acc.csv") | expected=FILE_WRITE_ERROR (5) | actual=5 | PASS
+F104 | save_files(&bank, "t_acc.csv", "t_trx.csv") | expected=FILE_WRITE_ERROR (5) | actual=5 | PASS
+F105 | save_files(&bank, "t_acc.csv", "t_trx.csv") | expected=FILE_WRITE_ERROR (5) | actual=5 | PASS
+F106 | save_files(&bank, "t_acc.csv", "t_trx.csv") | expected=FILE_WRITE_ERROR (5) | actual=5 | PASS
+F107 | save_files(&bank, "t_acc.csv", "t_trx.csv") | expected=FILE_WRITE_ERROR (5) | actual=5 | PASS
+F108 | save_files(&bank, "t_acc.csv", "t_trx.csv") | expected=FILE_WRITE_ERROR (5) | actual=5 | PASS
+F109 | save_files(&bank, "t_acc.csv", "t_trx.csv") | expected=FILE_WRITE_ERROR (5) | actual=5 | PASS
+F110 | save_files(&bank, longpath, "t_trx.csv") | expected=FILE_WRITE_ERROR (5) | actual=5 | PASS
+F111 | save_files(&bank, "t_acc.csv", longpath) | expected=FILE_WRITE_ERROR (5) | actual=5 | PASS
+F113 | save_files(&bank, "t_new_a.csv", "t_new_h.csv") | expected=FILE_OK (0) | actual=0 | PASS
+F114 | same("t_new_a.csv", H "00001,Ali,A,1.00,SP,0\n") | expected=1 (1) | actual=1 | PASS
+TOTAL pass=82 fail=0

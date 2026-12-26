@@ -1,0 +1,49 @@
+== Module tests ==
+validation: 76 passed, 0 failed
+src/file_io.c:150:12: warning: 'by_id' defined but not used [-Wunused-function]
+  150 | static int by_id(const void *a, const void *b)
+      |            ^~~~~
+file_io: 78 passed, 4 failed
+F41 | same("t_acc.csv", H "00001,Ahmet,A,1149.85,SP,3\n00002,Mehmet,A,400.00,NP,1\n00003,Ayse,D,50.00,SP,0\n") | expected=1 (1) | actual=0 | FAIL
+F44 | bank.accounts[0].balance | expected=114985 (114985) | actual=5000 | FAIL
+F51 | same("t_acc.csv", H "00001,Ahmet,A,1149.85,SP,3\n00002,Mehmet,A,400.00,NP,1\n") | expected=1 (1) | actual=0 | FAIL
+F62 | same("t_acc.csv", H "00001,Ahmet,A,1149.85,SP,3\n00002,Mehmet,A,400.00,NP,1\n") | expected=1 (1) | actual=0 | FAIL
+account: 77 passed, 0 failed
+transaction: 61 passed, 0 failed
+== Random tests (fixed seeds) ==
+random: 1 passed, 0 failed
+== White-box tests ==
+whitebox: 35 passed, 0 failed
+src/file_io.c:150:12: warning: 'by_id' defined but not used [-Wunused-function]
+  150 | static int by_id(const void *a, const void *b)
+      |            ^~~~~
+== System tests ==
+ST-01 | Commands before login, failed logins, second login | PASS
+ST-02 | Worked example of section 4.3 | PASS
+ST-03 | Inclusive session limits shared by accounts with the same owner name | PASS
+ST-04 | Funds including the fee and the balance range | PASS
+ST-05 | Administrative commands and their rejections | PASS
+ST-06 | Standard user permissions and account status | PASS
+ST-07 | Malformed and unusual input | PASS
+ST-08 | Input ends before logout | PASS
+ST-09 | accounts.csv is missing | PASS
+ST-10 | A record cannot be read | PASS
+ST-11 | Regression: invalid UTF-8 in accounts.csv | PASS
+ST-12 | Regression: invalid UTF-8 typed, Turkish name saved and reloaded | PASS
+ST-13 | Regression: transaction count limit | PASS
+ST-14 | Next session: new account usable, deleted number free, history replaced | FAIL: accounts.csv
+ST-15 | Administrator: no session limits, fees charged, owner must match | PASS
+ST-16 | Fee uses the plan at the time of the command | PASS
+ST-17 | Input with Windows line endings (CR LF) | PASS
+ST-18 | An over-long line at each prompt cancels only that command | PASS
+ST-19 | The files cannot be saved at logout | PASS
+ST-20 | A typed line that contains a NUL byte is rejected | PASS
+ST-21 | The last input line has no line ending | PASS
+ST-22 | Input ends right after a NUL byte | PASS
+ST-23 | Very large deposits are rejected, not read as a smaller amount | PASS
+== Acceptance tests ==
+AT-01 | Standard customer: as Ahmet I can deposit, pay a bill and send money, and see it saved | PASS
+AT-02 | Administrator: open, block, change and close accounts; the new customer can bank the next day | PASS
+
+TOTAL: 352 passed, 5 failed
+SOME TESTS FAILED

@@ -1,0 +1,2 @@
+RND-01 | 1000 random amount strings | expected=0 mismatches | actual=0 | PASS
+seed=2026 cases=1000 accepted=348 rejected=652 failures=0

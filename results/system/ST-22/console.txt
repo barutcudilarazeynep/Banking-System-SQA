@@ -1,0 +1,6 @@
+--- BANKING SYSTEM ---
+
+Command: Invalid input: line too long or unreadable.
+
+Command: 
+Session incomplete. Changes discarded.

@@ -1,0 +1,4 @@
+88c88
+<     if (a->balance > MAX_BALANCE) return 0;
+---
+>     if (a->balance >= MAX_BALANCE) return 0;

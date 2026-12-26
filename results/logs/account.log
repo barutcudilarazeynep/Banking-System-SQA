@@ -1,0 +1,78 @@
+TC-ID01 | is_valid_account_id("00001") | expected=1 (1) | actual=1 | PASS
+TC-ID02 | is_valid_account_id("99999") | expected=1 (1) | actual=1 | PASS
+TC-ID03 | is_valid_account_id("00000") | expected=0 (0) | actual=0 | PASS
+TC-ID04 | is_valid_account_id("1234") | expected=0 (0) | actual=0 | PASS
+TC-ID05 | is_valid_account_id("123456") | expected=0 (0) | actual=0 | PASS
+TC-ID06 | is_valid_account_id("12X45") | expected=0 (0) | actual=0 | PASS
+TC-N01 | is_valid_name("") | expected=0 (0) | actual=0 | PASS
+TC-N02 | is_valid_name("A") | expected=1 (1) | actual=1 | PASS
+TC-N03 | is_valid_name("abcdefghijklmnopqrst") | expected=1 (1) | actual=1 | PASS
+TC-N04 | is_valid_name("abcdefghijklmnopqrstu") | expected=0 (0) | actual=0 | PASS
+TC-N05 | is_valid_name("   ") | expected=0 (0) | actual=0 | PASS
+TC-N06 | is_valid_name("Ali Can") | expected=1 (1) | actual=1 | PASS
+TC-N07 | is_valid_name("Ali,Can") | expected=0 (0) | actual=0 | PASS
+TC-N08 | is_valid_name("Ali\"Can") | expected=0 (0) | actual=0 | PASS
+TC-N09 | is_valid_name("Ali\nCan") | expected=0 (0) | actual=0 | PASS
+TC-N10 | is_valid_name("\x80") | expected=0 (0) | actual=0 | PASS
+TC-N11 | is_valid_name("Ay\x9F" "e") | expected=0 (0) | actual=0 | PASS
+TC-N12 | is_valid_name("Ali\xC5") | expected=0 (0) | actual=0 | PASS
+TC-N13 | is_valid_name("Ay\xC5\x9F" "e \xC3\x87" "elik") | expected=1 (1) | actual=1 | PASS
+TC-AMT01 | parse_amount("0", &v) && v == 0 | expected=1 (1) | actual=1 | PASS
+TC-AMT02 | parse_amount("12", &v) && v == 1200 | expected=1 (1) | actual=1 | PASS
+TC-AMT03 | parse_amount("12.5", &v) && v == 1250 | expected=1 (1) | actual=1 | PASS
+TC-AMT04 | parse_amount("12.05", &v) && v == 1205 | expected=1 (1) | actual=1 | PASS
+TC-AMT05 | parse_amount("99999.99", &v) && v == MAX_BALANCE | expected=1 (1) | actual=1 | PASS
+TC-AMT06 | parse_amount("", &v) | expected=0 (0) | actual=0 | PASS
+TC-AMT07 | parse_amount("abc", &v) | expected=0 (0) | actual=0 | PASS
+TC-AMT08 | parse_amount("-1", &v) | expected=0 (0) | actual=0 | PASS
+TC-AMT09 | parse_amount("1.", &v) | expected=0 (0) | actual=0 | PASS
+TC-AMT10 | parse_amount(".5", &v) | expected=0 (0) | actual=0 | PASS
+TC-AMT11 | parse_amount("1.005", &v) | expected=0 (0) | actual=0 | PASS
+TC-AMT12 | parse_amount("1,50", &v) | expected=0 (0) | actual=0 | PASS
+TC-AMT13 | parse_amount("999999999999999999999", &v) && v > MAX_BALANCE | expected=1 (1) | actual=1 | PASS
+TC-C01 | create("00004", "Ali", 0) | expected=ERR_NOT_ADMIN (1) | actual=1 | PASS
+TC-C02 | create("00004", "Ali", 0) | expected=RESULT_OK (0) | actual=0 | PASS
+TC-C03 | bank.account_count == 4 && bank.accounts[3].status == STATUS_ACTIVE && bank.accounts[3].plan == PLAN_SP && bank.accounts[3].transaction_count == 1 | expected=1 (1) | actual=1 | PASS
+TC-C04 | disable_account(&bank, &session, "00004", "Ali") | expected=ERR_NEW_ACCOUNT (10) | actual=10 | PASS
+TC-C05 | create("00004", "Veli", 0) | expected=ERR_ID_USED (5) | actual=5 | PASS
+TC-C06 | create("00005", "Ali", MAX_BALANCE) | expected=RESULT_OK (0) | actual=0 | PASS
+TC-C07 | create("00006", "Ali", MAX_BALANCE + 1) | expected=ERR_INVALID_BALANCE (4) | actual=4 | PASS
+TC-C08 | create("00006", "Ali", -1) | expected=ERR_INVALID_BALANCE (4) | actual=4 | PASS
+TC-C09 | create("00000", "Ali", 0) | expected=ERR_INVALID_ID (2) | actual=2 | PASS
+TC-C10 | create("00006", " ", 0) | expected=ERR_INVALID_OWNER (3) | actual=3 | PASS
+TC-C11 | bank.history_count == 2 && bank.history[0].command == CMD_CREATE | expected=1 (1) | actual=1 | PASS
+TC-DEL01 | delete_account(&bank, &session, "00009", "Ali") | expected=ERR_NOT_FOUND (8) | actual=8 | PASS
+TC-DEL02 | delete_account(&bank, &session, "00001", "ahmet") | expected=ERR_OWNER_MISMATCH (9) | actual=9 | PASS
+TC-DEL03 | delete_account(&bank, &session, "00001", "Ahmet") | expected=RESULT_OK (0) | actual=0 | PASS
+TC-DEL04 | find_account(&bank, "00001") == NULL && bank.account_count == 2 | expected=1 (1) | actual=1 | PASS
+TC-DEL05 | create("00001", "Ali", 0) | expected=ERR_ID_USED (5) | actual=5 | PASS
+TC-DEL06 | delete_account(&bank, &session, "00003", "Ayse") | expected=RESULT_OK (0) | actual=0 | PASS
+TC-S01 | disable_account(&bank, &session, "00001", "Ahmet") | expected=RESULT_OK (0) | actual=0 | PASS
+TC-S02 | bank.accounts[0].status == STATUS_DISABLED && bank.accounts[0].transaction_count == 1 | expected=1 (1) | actual=1 | PASS
+TC-S03 | disable_account(&bank, &session, "00001", "Ahmet") | expected=ERR_DISABLED (11) | actual=11 | PASS
+TC-S04 | bank.accounts[0].transaction_count == 1 && bank.history_count == 1 | expected=1 (1) | actual=1 | PASS
+TC-PL01 | change_plan(&bank, &session, "00001", "Ahmet") | expected=RESULT_OK (0) | actual=0 | PASS
+TC-PL02 | bank.accounts[0].plan | expected=PLAN_NP (1) | actual=1 | PASS
+TC-PL03 | change_plan(&bank, &session, "00001", "Ahmet") | expected=ERR_PLAN (12) | actual=12 | PASS
+TC-PL04 | change_plan(&bank, &session, "00003", "Ayse") | expected=ERR_DISABLED (11) | actual=11 | PASS
+TC-PL05 | change_plan(&bank, &session, "00001", "Ahmet") | expected=ERR_NOT_ADMIN (1) | actual=1 | PASS
+TC-L01 | session_login(&session, &bank, 0, "Ayse") | expected=0 (0) | actual=0 | PASS
+TC-L02 | session_login(&session, &bank, 0, "ahmet") | expected=0 (0) | actual=0 | PASS
+TC-L03 | session.logged_in | expected=0 (0) | actual=0 | PASS
+TC-L04 | session_login(&session, &bank, 0, "Ahmet") | expected=1 (1) | actual=1 | PASS
+TC-L05 | !session_login(&session, &bank, 1, NULL) && !session.is_admin | expected=1 (1) | actual=1 | PASS
+TC-L06 | can_use_account(&session, &bank.accounts[0], NULL) | expected=1 (1) | actual=1 | PASS
+TC-L07 | can_use_account(&session, &bank.accounts[1], NULL) | expected=0 (0) | actual=0 | PASS
+TC-L08 | session_logout(&session) && session.withdrawn == 0 | expected=1 (1) | actual=1 | PASS
+TC-L09 | session_logout(&session) | expected=0 (0) | actual=0 | PASS
+TC-RG10 | disable_account(&bank, &session, "00001", "Ahmet") | expected=ERR_COUNT_MAX (13) | actual=13 | PASS
+TC-RG11 | change_plan(&bank, &session, "00001", "Ahmet") | expected=ERR_COUNT_MAX (13) | actual=13 | PASS
+TC-RG12 | bank.accounts[0].status == STATUS_ACTIVE && bank.accounts[0].plan == PLAN_SP && bank.history_count == 0 | expected=1 (1) | actual=1 | PASS
+TC-RG13 | delete_account(&bank, &session, "00001", "Ahmet") | expected=RESULT_OK (0) | actual=0 | PASS
+TC-C20 | create("00009", "Ali", 0) | expected=ERR_FULL (6) | actual=6 | PASS
+TC-C21 | create("00009", "Ali", 0) | expected=ERR_HISTORY_FULL (7) | actual=7 | PASS
+TC-C22 | delete_account(&bank, &session, "00001", "Ahmet") | expected=ERR_HISTORY_FULL (7) | actual=7 | PASS
+TC-C23 | create("00009", "Ali", 0) | expected=ERR_NOT_ADMIN (1) | actual=1 | PASS
+TC-C24 | delete_account(&bank, &session, "00001", "Ahmet") | expected=ERR_NOT_ADMIN (1) | actual=1 | PASS
+TC-C25 | create("00009", "Ali", 0) | expected=RESULT_OK (0) | actual=0 | PASS
+TOTAL pass=77 fail=0

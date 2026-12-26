@@ -1,0 +1,2 @@
+AT-01 | Standard customer: as Ahmet I can deposit, pay a bill and send money, and see it saved | PASS
+AT-02 | Administrator: open, block, change and close accounts; the new customer can bank the next day | PASS

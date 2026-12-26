@@ -1,0 +1,5 @@
+diff -r src/common.h changed/src/common.h
+20c20
+< #define LIMIT_WITHDRAWAL 50000L   /* 500.00 TL per session */
+---
+> #define LIMIT_WITHDRAWAL 75000L   /* 750.00 TL per session */

@@ -1,0 +1,7 @@
+--- BANKING SYSTEM ---
+
+Command: Mode (admin/standard): Login successful.
+
+Command: Account ID: Owner: Initial balance (TL): Operation successful.
+
+Command: Logout successful.
