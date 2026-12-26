@@ -1,0 +1,6 @@
+ID: ST-06
+Title: Standard user permissions and account status
+Requirements: FR-01, FR-03, GR-03, GR-06
+Preconditions: accounts.csv of this folder
+Expected: All twelve requests are rejected and nothing changes
+Exit code: 0

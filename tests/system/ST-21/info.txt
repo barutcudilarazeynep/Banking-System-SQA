@@ -1,0 +1,6 @@
+ID: ST-21
+Title: The last input line has no line ending
+Requirements: FR-10, FS-01, GR-02
+Preconditions: accounts.csv of this folder
+Expected: logout is still carried out and the files are saved
+Exit code: 0

@@ -1,0 +1,15 @@
+--- BANKING SYSTEM ---
+
+Command: Mode (admin/standard): Owner: Login successful.
+
+Command: Account ID: Amount (TL): Error: maximum balance exceeded.
+
+Command: Account ID: Amount (TL): Error: maximum balance exceeded.
+
+Command: Account ID: Amount (TL): Error: maximum balance exceeded.
+
+Command: Account ID: Amount (TL): Error: maximum balance exceeded.
+
+Command: Account ID: Amount (TL): Transaction successful.
+
+Command: Logout successful.

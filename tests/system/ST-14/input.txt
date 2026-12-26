@@ -1,0 +1,10 @@
+login
+admin
+create
+00009
+Can
+20
+delete
+00002
+Mehmet
+logout

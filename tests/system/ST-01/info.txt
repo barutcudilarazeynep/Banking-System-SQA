@@ -1,0 +1,6 @@
+ID: ST-01
+Title: Commands before login, failed logins, second login
+Requirements: FR-01, FR-10
+Preconditions: accounts.csv of this folder
+Expected: Every command before login is rejected; only the admin login succeeds; files keep the same data
+Exit code: 0

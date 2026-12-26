@@ -1,0 +1,10 @@
+login
+standard
+Ali
+withdrawal
+00001
+1
+withdrawal
+00001
+1
+logout

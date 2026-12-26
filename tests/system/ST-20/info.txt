@@ -1,0 +1,6 @@
+ID: ST-20
+Title: A typed line that contains a NUL byte is rejected
+Requirements: GR-06
+Preconditions: accounts.csv of this folder
+Expected: The line is reported, no session starts, no file is changed
+Exit code: 0

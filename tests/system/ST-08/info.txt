@@ -1,0 +1,6 @@
+ID: ST-08
+Title: Input ends before logout
+Requirements: FR-10, FS-01, FS-03
+Preconditions: accounts.csv of this folder
+Expected: Changes are discarded and transactions.csv is not written
+Exit code: 0

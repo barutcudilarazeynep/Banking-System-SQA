@@ -1,0 +1,6 @@
+ID: ST-07
+Title: Malformed and unusual input
+Requirements: GR-01, GR-02, GR-06
+Preconditions: accounts.csv of this folder
+Expected: Each bad input is explained; no crash; nothing changes
+Exit code: 0

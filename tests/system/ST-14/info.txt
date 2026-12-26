@@ -1,0 +1,6 @@
+ID: ST-14
+Title: Next session: new account usable, deleted number free, history replaced
+Requirements: FR-06, FR-07, FS-03
+Preconditions: accounts.csv of this folder
+Expected: Only the last session is in transactions.csv
+Exit code: 0

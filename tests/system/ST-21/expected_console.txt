@@ -1,0 +1,5 @@
+--- BANKING SYSTEM ---
+
+Command: Mode (admin/standard): Login successful.
+
+Command: Logout successful.

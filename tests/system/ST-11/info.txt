@@ -1,0 +1,6 @@
+ID: ST-11
+Title: Regression: invalid UTF-8 in accounts.csv
+Requirements: FS-01, GR-01
+Preconditions: accounts.csv of this folder
+Expected: Line 2 reported, file unchanged
+Exit code: 1

@@ -1,0 +1,6 @@
+login
+admin
+disable
+00001
+Ali
+logout

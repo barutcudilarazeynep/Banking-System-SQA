@@ -1,0 +1,6 @@
+ID: ST-09
+Title: accounts.csv is missing
+Requirements: FS-01
+Preconditions: no accounts.csv
+Expected: Problem reported, no file created, exit code 1
+Exit code: 1

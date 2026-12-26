@@ -1,0 +1,6 @@
+ID: ST-19
+Title: The files cannot be saved at logout
+Requirements: FS-01, FS-03, FR-10
+Preconditions: accounts.csv of this folder
+Expected: Problem reported, accounts.csv unchanged, exit code 1
+Exit code: 1

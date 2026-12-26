@@ -1,0 +1,6 @@
+ID: ST-22
+Title: Input ends right after a NUL byte
+Requirements: GR-06, FR-10
+Preconditions: accounts.csv of this folder
+Expected: The line is reported as unreadable, then the session ends without changes
+Exit code: 0

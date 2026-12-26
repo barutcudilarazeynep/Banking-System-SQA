@@ -1,0 +1,6 @@
+ID: ST-16
+Title: Fee uses the plan at the time of the command
+Requirements: FR-09, GR-05
+Preconditions: accounts.csv of this folder
+Expected: 0.10 TL fee after the change to NP
+Exit code: 0

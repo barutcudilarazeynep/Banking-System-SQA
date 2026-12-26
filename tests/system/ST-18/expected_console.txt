@@ -1,0 +1,23 @@
+--- BANKING SYSTEM ---
+
+Command: Mode (admin/standard): Invalid input: line too long or unreadable.
+
+Command: Mode (admin/standard): Owner: Invalid input: line too long or unreadable.
+
+Command: Mode (admin/standard): Login successful.
+
+Command: Account ID: Invalid input: line too long or unreadable.
+
+Command: Account ID: Owner: Invalid input: line too long or unreadable.
+
+Command: Account ID: Owner: Initial balance (TL): Invalid input: line too long or unreadable.
+
+Command: Account ID: Invalid input: line too long or unreadable.
+
+Command: Account ID: Owner: Invalid input: line too long or unreadable.
+
+Command: Account ID: Owner: Target account ID: Invalid input: line too long or unreadable.
+
+Command: Account ID: Owner: Company code (EC/CQ/FI): Invalid input: line too long or unreadable.
+
+Command: Logout successful.
