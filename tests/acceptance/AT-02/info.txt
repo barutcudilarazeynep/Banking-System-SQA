@@ -1,0 +1,6 @@
+ID: AT-02
+Title: Administrator: open, block, change and close accounts; the new customer can bank the next day
+Requirements: FR-01, FR-06, FR-07, FR-08, FR-09, FR-10
+Preconditions: accounts.csv of this folder
+Expected: The blocked customer cannot log in; the new one can
+Exit code: 0

@@ -1,0 +1,10 @@
+login
+standard
+Mehmet
+login
+standard
+Zeynep Kaya
+withdrawal
+00100
+100
+logout

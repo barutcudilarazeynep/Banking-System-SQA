@@ -1,0 +1,6 @@
+ID: ST-12
+Title: Regression: invalid UTF-8 typed, Turkish name saved and reloaded
+Requirements: FR-06, GR-01, FS-01
+Preconditions: accounts.csv of this folder
+Expected: The Turkish name can log in again in a second run
+Exit code: 0

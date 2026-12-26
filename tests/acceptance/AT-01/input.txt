@@ -1,0 +1,15 @@
+login
+standard
+Ahmet
+deposit
+00001
+50
+paybill
+00001
+CQ
+120.50
+transfer
+00001
+00002
+250
+logout

@@ -1,0 +1,25 @@
+--- BANKING SYSTEM ---
+
+Command: Mode (admin/standard): Login successful.
+
+Command: Account ID: Owner: Amount (TL): Error: insufficient funds.
+
+Command: Account ID: Owner: Amount (TL): Transaction successful.
+
+Command: Account ID: Owner: Amount (TL): Error: maximum balance exceeded.
+
+Command: Account ID: Owner: Amount (TL): Transaction successful.
+
+Command: Account ID: Owner: Target account ID: Amount (TL): Error: insufficient funds.
+
+Command: Account ID: Owner: Amount (TL): Transaction successful.
+
+Command: Account ID: Owner: Target account ID: Amount (TL): Error: maximum balance exceeded.
+
+Command: Account ID: Owner: Amount (TL): Error: insufficient funds.
+
+Command: Account ID: Owner: Amount (TL): Transaction successful.
+
+Command: Account ID: Owner: Amount (TL): Transaction successful.
+
+Command: Logout successful.

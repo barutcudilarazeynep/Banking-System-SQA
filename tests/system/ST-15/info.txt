@@ -1,0 +1,6 @@
+ID: ST-15
+Title: Administrator: no session limits, fees charged, owner must match
+Requirements: FR-01, FR-03, FR-04, GR-04, GR-05
+Preconditions: accounts.csv of this folder
+Expected: Amounts above the standard limits are accepted
+Exit code: 0

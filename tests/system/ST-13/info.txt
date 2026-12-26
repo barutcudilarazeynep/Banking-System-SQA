@@ -1,0 +1,6 @@
+ID: ST-13
+Title: Regression: transaction count limit
+Requirements: FS-02, FS-01, GR-06
+Preconditions: accounts.csv of this folder
+Expected: The count stops at 999999999 and the file can still be loaded
+Exit code: 0

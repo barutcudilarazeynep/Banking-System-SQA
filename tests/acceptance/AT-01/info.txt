@@ -1,0 +1,6 @@
+ID: AT-01
+Title: Standard customer: as Ahmet I can deposit, pay a bill and send money, and see it saved
+Requirements: FR-01, FR-03, FR-04, FR-05, FR-10
+Preconditions: accounts.csv of this folder
+Expected: Balances and history match what the customer did, fees included
+Exit code: 0

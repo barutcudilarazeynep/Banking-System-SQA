@@ -1,0 +1,6 @@
+ID: ST-03
+Title: Inclusive session limits shared by accounts with the same owner name
+Requirements: FR-05, GR-04, GR-05
+Preconditions: accounts.csv of this folder
+Expected: Each limit can be reached exactly; one kurus more is rejected
+Exit code: 0

@@ -1,0 +1,8 @@
+--- BANKING SYSTEM ---
+
+Command: Mode (admin/standard): Login successful.
+
+Command: Account ID: Owner: Operation successful.
+
+Command: 
+Session incomplete. Changes discarded.

@@ -1,0 +1,27 @@
+--- BANKING SYSTEM ---
+
+Command: Mode (admin/standard): Owner: Login successful.
+
+Command: Admin permission required.
+
+Command: Admin permission required.
+
+Command: Admin permission required.
+
+Command: Admin permission required.
+
+Command: Account ID: Amount (TL): Error: owner does not match account.
+
+Command: Account ID: Amount (TL): Error: owner does not match account.
+
+Command: Account ID: Amount (TL): Error: account is disabled.
+
+Command: Account ID: Amount (TL): Error: account not found.
+
+Command: Account ID: Target account ID: Amount (TL): Error: accounts must be different.
+
+Command: Account ID: Target account ID: Amount (TL): Error: account is disabled.
+
+Command: Account ID: Target account ID: Amount (TL): Error: account not found.
+
+Command: Logout successful.

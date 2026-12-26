@@ -1,0 +1,19 @@
+--- BANKING SYSTEM ---
+
+Command: Login required.
+
+Command: Login required.
+
+Command: Mode (admin/standard): Invalid mode.
+
+Command: Mode (admin/standard): Owner: Login failed.
+
+Command: Mode (admin/standard): Owner: Login failed.
+
+Command: Login required.
+
+Command: Mode (admin/standard): Login successful.
+
+Command: Already logged in.
+
+Command: Logout successful.

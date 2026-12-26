@@ -1,0 +1,6 @@
+ID: ST-04
+Title: Funds including the fee and the balance range
+Requirements: FR-02, FR-03, FR-05, GR-03, GR-05
+Preconditions: accounts.csv of this folder
+Expected: No balance goes below 0.00 or above 99999.99 after fees
+Exit code: 0

@@ -1,0 +1,13 @@
+--- BANKING SYSTEM ---
+
+Command: Mode (admin/standard): Owner: Login successful.
+
+Command: Account ID: Amount (TL): Transaction successful.
+
+Command: Account ID: Amount (TL): Error: session limit exceeded.
+
+Command: Account ID: Target account ID: Amount (TL): Transaction successful.
+
+Command: Account ID: Company code (EC/CQ/FI): Amount (TL): Transaction successful.
+
+Command: Logout successful.

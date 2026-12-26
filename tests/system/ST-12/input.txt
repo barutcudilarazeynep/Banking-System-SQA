@@ -1,0 +1,11 @@
+login
+admin
+create
+00009
+Ay�e
+1
+create
+00010
+Ayşe Çelik
+5
+logout

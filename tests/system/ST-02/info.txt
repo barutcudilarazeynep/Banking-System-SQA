@@ -1,0 +1,6 @@
+ID: ST-02
+Title: Worked example of section 4.3
+Requirements: FR-02, FR-03, FR-04, GR-04, GR-05, FS-01, FS-02, FS-03
+Preconditions: accounts.csv of this folder
+Expected: 00001 ends with 1149.85 and count 3; three history rows
+Exit code: 0

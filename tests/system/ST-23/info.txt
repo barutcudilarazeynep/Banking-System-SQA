@@ -1,0 +1,6 @@
+ID: ST-23
+Title: Very large deposits are rejected, not read as a smaller amount
+Requirements: FR-05, GR-02, GR-03, GR-06
+Preconditions: accounts.csv of this folder
+Expected: Only 100000.09 is accepted (100000.09 - 0.10 fee = 99999.99)
+Exit code: 0

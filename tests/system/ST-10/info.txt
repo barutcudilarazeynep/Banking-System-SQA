@@ -1,0 +1,6 @@
+ID: ST-10
+Title: A record cannot be read
+Requirements: FS-01
+Preconditions: accounts.csv of this folder
+Expected: Line 3 reported, file unchanged
+Exit code: 1

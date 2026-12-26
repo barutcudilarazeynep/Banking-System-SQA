@@ -1,0 +1,15 @@
+--- BANKING SYSTEM ---
+
+Command: Mode (admin/standard): Login successful.
+
+Command: Account ID: Owner: Amount (TL): Transaction successful.
+
+Command: Account ID: Owner: Amount (TL): Error: owner does not match account.
+
+Command: Account ID: Owner: Amount (TL): Transaction successful.
+
+Command: Account ID: Owner: Target account ID: Amount (TL): Transaction successful.
+
+Command: Account ID: Owner: Company code (EC/CQ/FI): Amount (TL): Transaction successful.
+
+Command: Logout successful.

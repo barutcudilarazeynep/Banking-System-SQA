@@ -1,0 +1,6 @@
+ID: ST-18
+Title: An over-long line at each prompt cancels only that command
+Requirements: GR-06
+Preconditions: accounts.csv of this folder
+Expected: Every over-long line is reported; nothing changes
+Exit code: 0

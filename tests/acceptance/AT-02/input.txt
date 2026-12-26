@@ -1,0 +1,16 @@
+login
+admin
+create
+00100
+Zeynep Kaya
+1000
+disable
+00002
+Mehmet
+changeplan
+00001
+Ahmet
+delete
+00003
+Ayse
+logout
