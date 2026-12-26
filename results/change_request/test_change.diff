@@ -1,0 +1,41 @@
+diff -r tests/system/ST-02/input.txt changed/tests/system/ST-02/input.txt
+9c9
+< 300.01
+---
+> 550.01
+diff -r tests/system/ST-03/expected_accounts.csv changed/tests/system/ST-03/expected_accounts.csv
+4c4
+< 00003,Ali,A,399.80,NP,2
+---
+> 00003,Ali,A,149.80,NP,2
+diff -r tests/system/ST-03/expected_transactions.csv changed/tests/system/ST-03/expected_transactions.csv
+3c3
+< withdrawal,00003,,,200.00,
+---
+> withdrawal,00003,,,450.00,
+diff -r tests/system/ST-03/input.txt changed/tests/system/ST-03/input.txt
+9c9
+< 200
+---
+> 450
+diff -r tests/unit/test_transaction.c changed/tests/unit/test_transaction.c
+69c69
+<     REJECT("TC-E02 withdraw 300.01", W("00001", 30001), TX_LIMIT);
+---
+>     REJECT("TC-E02 withdraw 550.01", W("00001", 55001), TX_LIMIT);
+77c77
+<     reset(); CHECK("TC-W01 exact limit", W("00001", 50000), TX_OK);
+---
+>     reset(); CHECK("TC-W01 exact limit", W("00001", 75000), TX_OK);
+80,82c80,82
+<     reset(); BAL(0) = 50005; CHECK("TC-W04 balance to zero", W("00001", 50000) == TX_OK && BAL(0) == 0, 1);
+<     reset(); BAL(0) = 50004;
+<     REJECT("TC-W05 one kurus short", W("00001", 50000), TX_INSUFFICIENT);
+---
+>     reset(); BAL(0) = 75005; CHECK("TC-W04 balance to zero", W("00001", 75000) == TX_OK && BAL(0) == 0, 1);
+>     reset(); BAL(0) = 75004;
+>     REJECT("TC-W05 one kurus short", W("00001", 75000), TX_INSUFFICIENT);
+201c201
+<     REJECT("TC-PR05 limit before funds", W("00001", 50001), TX_LIMIT);
+---
+>     REJECT("TC-PR05 limit before funds", W("00001", 75001), TX_LIMIT);

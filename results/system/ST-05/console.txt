@@ -1,0 +1,41 @@
+--- BANKING SYSTEM ---
+
+Command: Mode (admin/standard): Login successful.
+
+Command: Account ID: Owner: Initial balance (TL): Operation successful.
+
+Command: Account ID: Owner: Initial balance (TL): Account number already used.
+
+Command: Account ID: Owner: Amount (TL): Error: account is usable next session.
+
+Command: Account ID: Owner: Account created in this session.
+
+Command: Account ID: Owner: Owner does not match.
+
+Command: Account ID: Owner: Operation successful.
+
+Command: Account ID: Owner: Account is disabled.
+
+Command: Account ID: Owner: Account is disabled.
+
+Command: Account ID: Owner: Operation successful.
+
+Command: Account ID: Owner: Invalid plan change.
+
+Command: Account ID: Owner: Operation successful.
+
+Command: Account ID: Owner: Initial balance (TL): Account number already used.
+
+Command: Account ID: Owner: Account not found.
+
+Command: Account ID: Owner: Invalid account ID.
+
+Command: Account ID: Owner: Initial balance (TL): Invalid owner name.
+
+Command: Account ID: Owner: Initial balance (TL): Invalid balance.
+
+Command: Account ID: Owner: Initial balance (TL): Invalid amount.
+
+Command: Account ID: Owner: Operation successful.
+
+Command: Logout successful.

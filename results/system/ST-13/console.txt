@@ -1,0 +1,9 @@
+--- BANKING SYSTEM ---
+
+Command: Mode (admin/standard): Owner: Login successful.
+
+Command: Account ID: Amount (TL): Transaction successful.
+
+Command: Account ID: Amount (TL): Error: transaction count limit reached.
+
+Command: Logout successful.

@@ -1,0 +1,322 @@
+        -:    0:Source:src/transaction.c
+        -:    0:Graph:/tmp/tmp.sbPvRMH0E0/transaction.gcno
+        -:    0:Data:/tmp/tmp.sbPvRMH0E0/transaction.gcda
+        -:    0:Runs:32
+        -:    1:#include <string.h>
+        -:    2:#include "transaction.h"
+        -:    3:#include "session.h"
+        -:    4:
+        -:    5:
+function calculate_fee called 203 returned 100% blocks executed 100%
+      203:    6:long calculate_fee(Plan plan)
+        -:    7:{
+      203:    8:    return plan == PLAN_SP ? FEE_SP : FEE_NP;
+branch  0 taken 115 (fallthrough)
+branch  1 taken 88
+        -:    9:}
+        -:   10:
+        -:   11:
+function tx_message called 70 returned 100% blocks executed 100%
+       70:   12:const char *tx_message(TxStatus status)
+        -:   13:{
+       70:   14:    switch (status) {
+branch  0 taken 31
+branch  1 taken 1
+branch  2 taken 2
+branch  3 taken 2
+branch  4 taken 2
+branch  5 taken 3
+branch  6 taken 4
+branch  7 taken 2
+branch  8 taken 3
+branch  9 taken 6
+branch 10 taken 4
+branch 11 taken 7
+branch 12 taken 1
+branch 13 taken 1
+branch 14 taken 1
+       31:   15:    case TX_OK:            return "Transaction successful.";
+        1:   16:    case TX_NOT_LOGGED_IN: return "Error: please login first.";
+        2:   17:    case TX_BAD_AMOUNT:    return "Error: amount must be positive.";
+        2:   18:    case TX_BAD_COMPANY:   return "Error: unknown company code.";
+        2:   19:    case TX_SAME_ACCOUNT:  return "Error: accounts must be different.";
+        3:   20:    case TX_NOT_FOUND:     return "Error: account not found.";
+        4:   21:    case TX_NOT_OWNER:     return "Error: owner does not match account.";
+        2:   22:    case TX_NEW_ACCOUNT:   return "Error: account is usable next session.";
+        3:   23:    case TX_DISABLED:      return "Error: account is disabled.";
+        6:   24:    case TX_LIMIT:         return "Error: session limit exceeded.";
+        4:   25:    case TX_INSUFFICIENT:  return "Error: insufficient funds.";
+        7:   26:    case TX_BALANCE_MAX:   return "Error: maximum balance exceeded.";
+        1:   27:    case TX_HISTORY_FULL:  return "Error: session history is full.";
+        1:   28:    case TX_COUNT_MAX:     return "Error: transaction count limit reached.";
+        -:   29:    }
+        1:   30:    return "Error: unknown status.";
+        -:   31:}
+        -:   32:
+        -:   33:
+function check_usable called 522 returned 100% blocks executed 100%
+      522:   34:static TxStatus check_usable(const Account *a)
+        -:   35:{
+      522:   36:    if (a == NULL) return TX_NOT_FOUND;
+branch  0 taken 10 (fallthrough)
+branch  1 taken 512
+      512:   37:    if (a->created_this_session) return TX_NEW_ACCOUNT;
+branch  0 taken 4 (fallthrough)
+branch  1 taken 508
+      508:   38:    if (a->status != STATUS_ACTIVE) return TX_DISABLED;
+branch  0 taken 24 (fallthrough)
+branch  1 taken 484
+      484:   39:    if (a->transaction_count >= MAX_TX_COUNT) return TX_COUNT_MAX;
+branch  0 taken 5 (fallthrough)
+branch  1 taken 479
+      479:   40:    return TX_OK;
+        -:   41:}
+        -:   42:
+        -:   43:
+function check_initiator called 999 returned 100% blocks executed 100%
+      999:   44:static TxStatus check_initiator(Bank *bank, const Session *s,
+        -:   45:                                const char *admin_owner, const char *id,
+        -:   46:                                Account **out)
+        -:   47:{
+      999:   48:    Account *a = find_account(bank, id);
+call    0 returned 999
+        -:   49:
+      999:   50:    if (a == NULL) return TX_NOT_FOUND;
+branch  0 taken 201 (fallthrough)
+branch  1 taken 798
+      798:   51:    if (!is_account_owner(s, a, admin_owner)) return TX_NOT_OWNER;
+call    0 returned 798
+branch  1 taken 368 (fallthrough)
+branch  2 taken 430
+      430:   52:    *out = a;
+      430:   53:    return check_usable(a);
+call    0 returned 430
+        -:   54:}
+        -:   55:
+        -:   56:
+function over_limit called 277 returned 100% blocks executed 100%
+      277:   57:static int over_limit(const Session *s, long used, long amount, long limit)
+        -:   58:{
+        -:   59:
+      277:   60:    return !s->is_admin && amount > limit - used;
+branch  0 taken 265 (fallthrough)
+branch  1 taken 12
+branch  2 taken 186 (fallthrough)
+branch  3 taken 79
+        -:   61:}
+        -:   62:
+        -:   63:
+function record called 185 returned 100% blocks executed 100%
+      185:   64:static void record(Bank *bank, CommandType cmd, const char *id,
+        -:   65:                   const char *target, const char *company, long amount)
+        -:   66:{
+      185:   67:    Record *r = &bank->history[bank->history_count++];
+      185:   68:    memset(r, 0, sizeof *r);
+      185:   69:    r->command = cmd;
+      185:   70:    strcpy(r->account_id, id);
+      185:   71:    if (target != NULL) strcpy(r->target_id, target);
+branch  0 taken 16 (fallthrough)
+branch  1 taken 169
+      185:   72:    if (company != NULL) strcpy(r->company, company);
+branch  0 taken 43 (fallthrough)
+branch  1 taken 142
+      185:   73:    r->amount = amount;
+      185:   74:}
+        -:   75:
+        -:   76:
+function check_request called 1127 returned 100% blocks executed 100%
+     1127:   77:static TxStatus check_request(const Bank *bank, const Session *s, long amount)
+        -:   78:{
+     1127:   79:    if (!s->logged_in) return TX_NOT_LOGGED_IN;
+branch  0 taken 3 (fallthrough)
+branch  1 taken 1124
+     1124:   80:    if (amount <= 0) return TX_BAD_AMOUNT;
+branch  0 taken 8 (fallthrough)
+branch  1 taken 1116
+     1116:   81:    if (bank->history_count >= MAX_HISTORY) return TX_HISTORY_FULL;
+branch  0 taken 2 (fallthrough)
+branch  1 taken 1114
+     1114:   82:    return TX_OK;
+        -:   83:}
+        -:   84:
+function do_withdrawal called 311 returned 100% blocks executed 100%
+      311:   85:TxStatus do_withdrawal(Bank *bank, Session *s, const char *admin_owner,
+        -:   86:                       const char *id, long amount)
+        -:   87:{
+      311:   88:    Account *a = NULL;
+        -:   89:    long fee;
+      311:   90:    TxStatus st = check_request(bank, s, amount);
+call    0 returned 311
+      311:   91:    if (st != TX_OK) return st;
+branch  0 taken 9 (fallthrough)
+branch  1 taken 302
+      302:   92:    st = check_initiator(bank, s, admin_owner, id, &a);
+call    0 returned 302
+      302:   93:    if (st != TX_OK) return st;
+branch  0 taken 174 (fallthrough)
+branch  1 taken 128
+      128:   94:    if (over_limit(s, s->withdrawn, amount, LIMIT_WITHDRAWAL))
+call    0 returned 128
+branch  1 taken 101 (fallthrough)
+branch  2 taken 27
+      101:   95:        return TX_LIMIT;
+       27:   96:    fee = calculate_fee(a->plan);
+call    0 returned 27
+       27:   97:    if (amount > a->balance - fee) return TX_INSUFFICIENT;
+branch  0 taken 3 (fallthrough)
+branch  1 taken 24
+        -:   98:
+        -:   99:
+       24:  100:    a->balance -= amount + fee;
+       24:  101:    a->transaction_count++;
+       24:  102:    if (!s->is_admin) s->withdrawn += amount;
+branch  0 taken 19 (fallthrough)
+branch  1 taken 5
+       24:  103:    record(bank, CMD_WITHDRAWAL, a->id, NULL, NULL, amount);
+call    0 returned 24
+       24:  104:    return TX_OK;
+        -:  105:}
+        -:  106:
+function do_deposit called 265 returned 100% blocks executed 100%
+      265:  107:TxStatus do_deposit(Bank *bank, Session *s, const char *admin_owner,
+        -:  108:                    const char *id, long amount)
+        -:  109:{
+      265:  110:    Account *a = NULL;
+        -:  111:    long fee;
+      265:  112:    TxStatus st = check_request(bank, s, amount);
+call    0 returned 265
+      265:  113:    if (st != TX_OK) return st;
+branch  0 taken 2 (fallthrough)
+branch  1 taken 263
+      263:  114:    st = check_initiator(bank, s, admin_owner, id, &a);
+call    0 returned 263
+      263:  115:    if (st != TX_OK) return st;
+branch  0 taken 153 (fallthrough)
+branch  1 taken 110
+      110:  116:    fee = calculate_fee(a->plan);
+call    0 returned 110
+        -:  117:
+      110:  118:    if (amount < fee - a->balance) return TX_INSUFFICIENT;
+branch  0 taken 2 (fallthrough)
+branch  1 taken 108
+        -:  119:
+      108:  120:    if (amount > MAX_BALANCE - a->balance + fee) return TX_BALANCE_MAX;
+branch  0 taken 6 (fallthrough)
+branch  1 taken 102
+        -:  121:
+      102:  122:    a->balance += amount - fee;
+      102:  123:    a->transaction_count++;
+      102:  124:    record(bank, CMD_DEPOSIT, a->id, NULL, NULL, amount);
+call    0 returned 102
+      102:  125:    return TX_OK;
+        -:  126:}
+        -:  127:
+function do_transfer called 263 returned 100% blocks executed 100%
+      263:  128:TxStatus do_transfer(Bank *bank, Session *s, const char *admin_owner,
+        -:  129:                     const char *source_id, const char *target_id, long amount)
+        -:  130:{
+      263:  131:    Account *src = NULL, *dst;
+        -:  132:    long fee;
+      263:  133:    TxStatus st = check_request(bank, s, amount);
+call    0 returned 263
+      263:  134:    if (st != TX_OK) return st;
+branch  0 taken 1 (fallthrough)
+branch  1 taken 262
+      262:  135:    if (strcmp(source_id, target_id) == 0) return TX_SAME_ACCOUNT;
+branch  0 taken 50 (fallthrough)
+branch  1 taken 212
+      212:  136:    st = check_initiator(bank, s, admin_owner, source_id, &src);
+call    0 returned 212
+      212:  137:    if (st != TX_OK) return st;
+branch  0 taken 120 (fallthrough)
+branch  1 taken 92
+       92:  138:    dst = find_account(bank, target_id);
+call    0 returned 92
+       92:  139:    st = check_usable(dst);
+call    0 returned 92
+       92:  140:    if (st != TX_OK) return st;
+branch  0 taken 32 (fallthrough)
+branch  1 taken 60
+       60:  141:    if (over_limit(s, s->transferred, amount, LIMIT_TRANSFER))
+call    0 returned 60
+branch  1 taken 40 (fallthrough)
+branch  2 taken 20
+       40:  142:        return TX_LIMIT;
+       20:  143:    fee = calculate_fee(src->plan);
+call    0 returned 20
+       20:  144:    if (amount > src->balance - fee) return TX_INSUFFICIENT;
+branch  0 taken 2 (fallthrough)
+branch  1 taken 18
+       18:  145:    if (amount > MAX_BALANCE - dst->balance) return TX_BALANCE_MAX;
+branch  0 taken 2 (fallthrough)
+branch  1 taken 16
+        -:  146:
+        -:  147:
+       16:  148:    src->balance -= amount + fee;
+       16:  149:    dst->balance += amount;
+       16:  150:    src->transaction_count++;
+       16:  151:    dst->transaction_count++;
+       16:  152:    if (!s->is_admin) s->transferred += amount;
+branch  0 taken 14 (fallthrough)
+branch  1 taken 2
+       16:  153:    record(bank, CMD_TRANSFER, src->id, dst->id, NULL, amount);
+call    0 returned 16
+       16:  154:    return TX_OK;
+        -:  155:}
+        -:  156:
+        -:  157:
+function company_index called 287 returned 100% blocks executed 100%
+      287:  158:static int company_index(const char *company)
+        -:  159:{
+        -:  160:    static const char *codes[] = { "EC", "CQ", "FI" };
+      693:  161:    for (int i = 0; i < 3; i++)
+branch  0 taken 628
+branch  1 taken 65 (fallthrough)
+      628:  162:        if (strcmp(company, codes[i]) == 0) return i;
+branch  0 taken 222 (fallthrough)
+branch  1 taken 406
+       65:  163:    return -1;
+        -:  164:}
+        -:  165:
+function do_paybill called 288 returned 100% blocks executed 100%
+      288:  166:TxStatus do_paybill(Bank *bank, Session *s, const char *admin_owner,
+        -:  167:                    const char *id, const char *company, long amount)
+        -:  168:{
+      288:  169:    Account *a = NULL;
+        -:  170:    long fee;
+        -:  171:    int c;
+      288:  172:    TxStatus st = check_request(bank, s, amount);
+call    0 returned 288
+      288:  173:    if (st != TX_OK) return st;
+branch  0 taken 1 (fallthrough)
+branch  1 taken 287
+      287:  174:    c = company_index(company);
+call    0 returned 287
+      287:  175:    if (c < 0) return TX_BAD_COMPANY;
+branch  0 taken 65 (fallthrough)
+branch  1 taken 222
+      222:  176:    st = check_initiator(bank, s, admin_owner, id, &a);
+call    0 returned 222
+      222:  177:    if (st != TX_OK) return st;
+branch  0 taken 133 (fallthrough)
+branch  1 taken 89
+       89:  178:    if (over_limit(s, s->paid[c], amount, LIMIT_PAYBILL))
+call    0 returned 89
+branch  1 taken 45 (fallthrough)
+branch  2 taken 44
+       45:  179:        return TX_LIMIT;
+       44:  180:    fee = calculate_fee(a->plan);
+call    0 returned 44
+       44:  181:    if (amount > a->balance - fee) return TX_INSUFFICIENT;
+branch  0 taken 1 (fallthrough)
+branch  1 taken 43
+        -:  182:
+       43:  183:    a->balance -= amount + fee;
+       43:  184:    a->transaction_count++;
+       43:  185:    if (!s->is_admin) s->paid[c] += amount;
+branch  0 taken 41 (fallthrough)
+branch  1 taken 2
+       43:  186:    record(bank, CMD_PAYBILL, a->id, NULL, company, amount);
+call    0 returned 43
+       43:  187:    return TX_OK;
+        -:  188:}

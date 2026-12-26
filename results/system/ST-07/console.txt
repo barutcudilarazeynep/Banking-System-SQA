@@ -1,0 +1,27 @@
+--- BANKING SYSTEM ---
+
+Command: Mode (admin/standard): Owner: Login successful.
+
+Command: Invalid command.
+
+Command: Invalid command.
+
+Command: Invalid input: line too long or unreadable.
+
+Command: Account ID: Invalid account ID.
+
+Command: Account ID: Amount (TL): Invalid amount.
+
+Command: Account ID: Amount (TL): Invalid amount.
+
+Command: Account ID: Amount (TL): Invalid amount.
+
+Command: Account ID: Amount (TL): Error: amount must be positive.
+
+Command: Account ID: Company code (EC/CQ/FI): Amount (TL): Error: unknown company code.
+
+Command: Account ID: Target account ID: Invalid account ID.
+
+Command: Account ID: Amount (TL): Invalid input: line too long or unreadable.
+
+Command: Logout successful.

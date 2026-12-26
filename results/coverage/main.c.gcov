@@ -1,0 +1,483 @@
+        -:    0:Source:src/main.c
+        -:    0:Graph:/tmp/tmp.sbPvRMH0E0/main.gcno
+        -:    0:Data:/tmp/tmp.sbPvRMH0E0/main.gcda
+        -:    0:Runs:30
+        -:    1:#include <stdio.h>
+        -:    2:#include <stdlib.h>
+        -:    3:#include <string.h>
+        -:    4:#ifdef _WIN32
+        -:    5:#define WIN32_LEAN_AND_MEAN
+        -:    6:#include <windows.h>
+        -:    7:#endif
+        -:    8:#include "account.h"
+        -:    9:#include "session.h"
+        -:   10:#include "file_io.h"
+        -:   11:#include "validation.h"
+        -:   12:#include "transaction.h"
+        -:   13:
+        -:   14:#define ACCOUNTS_FILE "accounts.csv"
+        -:   15:#define HISTORY_FILE "transactions.csv"
+        -:   16:
+        -:   17:/* Bank is too large for the stack */
+        -:   18:static Bank bank;
+        -:   19:static Session session;
+        -:   20:
+        -:   21:/* End of input before logout: nothing is saved */
+function end_incomplete called 3 returned 0% blocks executed 100%
+        3:   22:static void end_incomplete(void)
+        -:   23:{
+        3:   24:    printf("\nSession incomplete. Changes discarded.\n");
+call    0 returned 3
+        3:   25:    exit(0);
+        -:   26:}
+        -:   27:
+        -:   28:/*
+        -:   29: * The Windows console sends letters such as Turkish ones in its own code page,
+        -:   30: * but the CSV files are UTF-8. Returns 0 if the converted line does not fit.
+        -:   31: */
+function to_utf8 called 453 returned 100% blocks executed 100%
+      453:   32:static int to_utf8(char text[], int size)
+        -:   33:{
+        -:   34:#ifdef _WIN32
+        -:   35:    DWORD mode;
+        -:   36:    wchar_t wide[256];
+        -:   37:    char utf8[768];
+        -:   38:
+        -:   39:    /* Input from a file or pipe is already UTF-8 */
+        -:   40:    if (text[0] == '\0' || !GetConsoleMode(GetStdHandle(STD_INPUT_HANDLE), &mode))
+        -:   41:        return 1;
+        -:   42:
+        -:   43:    if (MultiByteToWideChar(GetConsoleCP(), 0, text, -1, wide, 256) == 0
+        -:   44:        || WideCharToMultiByte(CP_UTF8, 0, wide, -1, utf8, sizeof(utf8), NULL, NULL) == 0
+        -:   45:        || strlen(utf8) >= (size_t)size)
+        -:   46:        return 0;
+        -:   47:
+        -:   48:    strcpy(text, utf8);
+        -:   49:#else
+        -:   50:    (void)text;
+        -:   51:    (void)size;
+        -:   52:#endif
+      453:   53:    return 1;
+        -:   54:}
+        -:   55:
+        -:   56:/* Read one line. Returns 0 if the line is rejected. */
+function read_line called 469 returned 99% blocks executed 96%
+      469:   57:static int read_line(const char *prompt, char text[], int size)
+        -:   58:{
+        -:   59:    int c;
+      469:   60:    int length = 0;
+      469:   61:    int bad = 0;
+        -:   62:
+      469:   63:    printf("%s", prompt);
+call    0 returned 469
+      469:   64:    fflush(stdout);
+call    0 returned 469
+        -:   65:
+     4574:   66:    while ((c = getchar()) != EOF && c != '\n')
+call    0 returned 4574
+branch  1 taken 4569 (fallthrough)
+branch  2 taken 5
+branch  3 taken 4105
+branch  4 taken 464 (fallthrough)
+        -:   67:    {
+     4105:   68:        if (c == '\0' || length >= size - 1)
+branch  0 taken 4103 (fallthrough)
+branch  1 taken 2
+branch  2 taken 253 (fallthrough)
+branch  3 taken 3850
+      255:   69:            bad = 1;
+        -:   70:        else
+     3850:   71:            text[length++] = (char)c;
+        -:   72:    }
+        -:   73:
+      469:   74:    if (c == EOF && length == 0 && !bad)
+branch  0 taken 5 (fallthrough)
+branch  1 taken 464
+branch  2 taken 4 (fallthrough)
+branch  3 taken 1
+branch  4 taken 3 (fallthrough)
+branch  5 taken 1
+        3:   75:        end_incomplete();
+call    0 returned 0
+        -:   76:
+      466:   77:    if (length > 0 && text[length - 1] == '\r')
+branch  0 taken 464 (fallthrough)
+branch  1 taken 2
+branch  2 taken 7 (fallthrough)
+branch  3 taken 457
+        7:   78:        length--;
+        -:   79:
+      466:   80:    text[length] = '\0';
+        -:   81:
+      466:   82:    if (!bad && !to_utf8(text, size))
+branch  0 taken 453 (fallthrough)
+branch  1 taken 13
+call    2 returned 453
+branch  3 taken 0 (fallthrough)
+branch  4 taken 453
+    #####:   83:        bad = 1;
+        -:   84:
+      466:   85:    if (bad)
+branch  0 taken 13 (fallthrough)
+branch  1 taken 453
+       13:   86:        printf("Invalid input: line too long or unreadable.\n");
+call    0 returned 13
+        -:   87:
+      466:   88:    return !bad;
+        -:   89:}
+        -:   90:
+function print_result called 35 returned 100% blocks executed 100%
+       35:   91:static void print_result(Result result)
+        -:   92:{
+        -:   93:    static const char *messages[] = {
+        -:   94:        "Operation successful.", "Admin permission required.",
+        -:   95:        "Invalid account ID.", "Invalid owner name.", "Invalid balance.",
+        -:   96:        "Account number already used.", "Account list is full.",
+        -:   97:        "Session history is full.", "Account not found.",
+        -:   98:        "Owner does not match.", "Account created in this session.",
+        -:   99:        "Account is disabled.", "Invalid plan change.",
+        -:  100:        "Transaction count limit reached."
+        -:  101:    };
+        -:  102:
+       35:  103:    printf("%s\n", messages[result]);
+call    0 returned 35
+       35:  104:}
+        -:  105:
+function handle_login called 36 returned 92% blocks executed 100%
+       36:  106:static void handle_login(void)
+        -:  107:{
+       36:  108:    char mode[128], owner[128] = "";
+        -:  109:    int is_admin;
+       36:  110:    int error_line = 0;
+        -:  111:
+       36:  112:    if (session.logged_in)
+branch  0 taken 1 (fallthrough)
+branch  1 taken 35
+        -:  113:    {
+        1:  114:        printf("Already logged in.\n");
+call    0 returned 1
+        5:  115:        return;
+        -:  116:    }
+        -:  117:
+       35:  118:    if (!read_line("Mode (admin/standard): ", mode, sizeof(mode)))
+call    0 returned 35
+branch  1 taken 2 (fallthrough)
+branch  2 taken 33
+        2:  119:        return;
+        -:  120:
+       33:  121:    is_admin = strcmp(mode, "admin") == 0;
+        -:  122:
+       33:  123:    if (!is_valid_role(mode))
+call    0 returned 33
+branch  1 taken 1 (fallthrough)
+branch  2 taken 32
+        -:  124:    {
+        1:  125:        printf("Invalid mode.\n");
+call    0 returned 1
+        1:  126:        return;
+        -:  127:    }
+        -:  128:
+       32:  129:    if (!is_admin && !read_line("Owner: ", owner, sizeof(owner)))
+branch  0 taken 14 (fallthrough)
+branch  1 taken 18
+call    2 returned 14
+branch  3 taken 1 (fallthrough)
+branch  4 taken 13
+        1:  130:        return;
+        -:  131:
+        -:  132:    /* FS-01: stop without changing the files if loading fails */
+       31:  133:    if (load_accounts(&bank, ACCOUNTS_FILE, &error_line) != FILE_OK)
+call    0 returned 31
+branch  1 taken 3 (fallthrough)
+branch  2 taken 28
+        -:  134:    {
+        3:  135:        printf("Cannot load %s (line %d). Program stopped.\n",
+call    0 returned 3
+        -:  136:               ACCOUNTS_FILE, error_line);
+        3:  137:        exit(1);
+call    0 returned 0
+        -:  138:    }
+        -:  139:
+       28:  140:    if (session_login(&session, &bank, is_admin, owner))
+call    0 returned 28
+branch  1 taken 25 (fallthrough)
+branch  2 taken 3
+       25:  141:        printf("Login successful.\n");
+call    0 returned 25
+        -:  142:    else
+        3:  143:        printf("Login failed.\n");
+call    0 returned 3
+        -:  144:}
+        -:  145:
+function handle_admin_command called 37 returned 100% blocks executed 100%
+       37:  146:static void handle_admin_command(CommandType command)
+        -:  147:{
+        -:  148:    char id[128], owner[128], amount[128];
+        -:  149:    long balance;
+        -:  150:    Result result;
+        -:  151:
+       37:  152:    if (!session.is_admin)
+branch  0 taken 4 (fallthrough)
+branch  1 taken 33
+        -:  153:    {
+        4:  154:        print_result(ERR_NOT_ADMIN);
+call    0 returned 4
+        9:  155:        return;
+        -:  156:    }
+        -:  157:
+       33:  158:    if (!read_line("Account ID: ", id, sizeof(id))
+call    0 returned 33
+branch  1 taken 32 (fallthrough)
+branch  2 taken 1
+       32:  159:        || !read_line("Owner: ", owner, sizeof(owner)))
+call    0 returned 32
+branch  1 taken 1 (fallthrough)
+branch  2 taken 31
+        2:  160:        return;
+        -:  161:
+       31:  162:    if (!is_valid_account_id(id))
+call    0 returned 31
+branch  1 taken 1 (fallthrough)
+branch  2 taken 30
+        -:  163:    {
+        1:  164:        print_result(ERR_INVALID_ID);
+call    0 returned 1
+        1:  165:        return;
+        -:  166:    }
+        -:  167:
+       30:  168:    if (command == CMD_CREATE)
+branch  0 taken 12 (fallthrough)
+branch  1 taken 18
+        -:  169:    {
+       12:  170:        if (!read_line("Initial balance (TL): ", amount, sizeof(amount)))
+call    0 returned 12
+branch  1 taken 1 (fallthrough)
+branch  2 taken 11
+        1:  171:            return;
+        -:  172:
+       11:  173:        if (!parse_amount(amount, &balance))
+call    0 returned 11
+branch  1 taken 1 (fallthrough)
+branch  2 taken 10
+        -:  174:        {
+        1:  175:            printf("Invalid amount.\n");
+call    0 returned 1
+        1:  176:            return;
+        -:  177:        }
+        -:  178:
+       10:  179:        result = create_account(&bank, &session, id, owner, balance);
+call    0 returned 10
+        -:  180:    }
+       18:  181:    else if (command == CMD_DELETE)
+branch  0 taken 8 (fallthrough)
+branch  1 taken 10
+        -:  182:    {
+        8:  183:        result = delete_account(&bank, &session, id, owner);
+call    0 returned 8
+        -:  184:    }
+       10:  185:    else if (command == CMD_DISABLE)
+branch  0 taken 5 (fallthrough)
+branch  1 taken 5
+        -:  186:    {
+        5:  187:        result = disable_account(&bank, &session, id, owner);
+call    0 returned 5
+        -:  188:    }
+        -:  189:    else
+        -:  190:    {
+        5:  191:        result = change_plan(&bank, &session, id, owner);
+call    0 returned 5
+        -:  192:    }
+        -:  193:
+       28:  194:    print_result(result);
+call    0 returned 28
+        -:  195:}
+        -:  196:
+function handle_transaction called 66 returned 100% blocks executed 100%
+       66:  197:static void handle_transaction(CommandType command)
+        -:  198:{
+       66:  199:    char id[128], target[128] = "", owner[128] = "";
+       66:  200:    char company[128] = "", text[128];
+       66:  201:    const char *admin_owner = NULL;
+        -:  202:    long amount;
+        -:  203:    TxStatus status;
+        -:  204:
+       66:  205:    if (!read_line("Account ID: ", id, sizeof(id)))
+call    0 returned 66
+branch  1 taken 1 (fallthrough)
+branch  2 taken 65
+       10:  206:        return;
+        -:  207:
+       65:  208:    if (!is_valid_account_id(id))
+call    0 returned 65
+branch  1 taken 1 (fallthrough)
+branch  2 taken 64
+        -:  209:    {
+        1:  210:        print_result(ERR_INVALID_ID);
+call    0 returned 1
+        1:  211:        return;
+        -:  212:    }
+        -:  213:
+       64:  214:    if (session.is_admin)
+branch  0 taken 21 (fallthrough)
+branch  1 taken 43
+        -:  215:    {
+       21:  216:        if (!read_line("Owner: ", owner, sizeof(owner)))
+call    0 returned 21
+branch  1 taken 1 (fallthrough)
+branch  2 taken 20
+        1:  217:            return;
+       20:  218:        admin_owner = owner;
+        -:  219:    }
+        -:  220:
+       63:  221:    if (command == CMD_TRANSFER)
+branch  0 taken 13 (fallthrough)
+branch  1 taken 50
+        -:  222:    {
+       13:  223:        if (!read_line("Target account ID: ", target, sizeof(target)))
+call    0 returned 13
+branch  1 taken 1 (fallthrough)
+branch  2 taken 12
+        1:  224:            return;
+        -:  225:
+       12:  226:        if (!is_valid_account_id(target))
+call    0 returned 12
+branch  1 taken 1 (fallthrough)
+branch  2 taken 11
+        -:  227:        {
+        1:  228:            print_result(ERR_INVALID_ID);
+call    0 returned 1
+        1:  229:            return;
+        -:  230:        }
+        -:  231:    }
+        -:  232:
+       61:  233:    if (command == CMD_PAYBILL
+branch  0 taken 10 (fallthrough)
+branch  1 taken 51
+       10:  234:        && !read_line("Company code (EC/CQ/FI): ", company, sizeof(company)))
+call    0 returned 10
+branch  1 taken 1 (fallthrough)
+branch  2 taken 9
+        1:  235:        return;
+        -:  236:
+       60:  237:    if (!read_line("Amount (TL): ", text, sizeof(text)))
+call    0 returned 60
+branch  1 taken 1 (fallthrough)
+branch  2 taken 59
+        1:  238:        return;
+        -:  239:
+       59:  240:    if (!parse_amount(text, &amount))
+call    0 returned 59
+branch  1 taken 3 (fallthrough)
+branch  2 taken 56
+        -:  241:    {
+        3:  242:        printf("Invalid amount.\n");
+call    0 returned 3
+        3:  243:        return;
+        -:  244:    }
+        -:  245:
+       56:  246:    if (command == CMD_WITHDRAWAL)
+branch  0 taken 19 (fallthrough)
+branch  1 taken 37
+       19:  247:        status = do_withdrawal(&bank, &session, admin_owner, id, amount);
+call    0 returned 19
+       37:  248:    else if (command == CMD_DEPOSIT)
+branch  0 taken 17 (fallthrough)
+branch  1 taken 20
+       17:  249:        status = do_deposit(&bank, &session, admin_owner, id, amount);
+call    0 returned 17
+       20:  250:    else if (command == CMD_TRANSFER)
+branch  0 taken 11 (fallthrough)
+branch  1 taken 9
+       11:  251:        status = do_transfer(&bank, &session, admin_owner, id, target, amount);
+call    0 returned 11
+        -:  252:    else
+        9:  253:        status = do_paybill(&bank, &session, admin_owner, id, company, amount);
+call    0 returned 9
+        -:  254:
+       56:  255:    printf("%s\n", tx_message(status));
+call    0 returned 56
+call    1 returned 56
+        -:  256:}
+        -:  257:
+function main called 30 returned 80% blocks executed 100%
+       30:  258:int main(void)
+        -:  259:{
+        -:  260:    char text[128];
+        -:  261:    CommandType command;
+        -:  262:
+       30:  263:    printf("--- BANKING SYSTEM ---\n");
+call    0 returned 30
+        -:  264:
+        -:  265:    while (1)
+        -:  266:    {
+      173:  267:        if (!read_line("\nCommand: ", text, sizeof(text)))
+call    0 returned 170
+branch  1 taken 2 (fallthrough)
+branch  2 taken 168
+        2:  268:            continue;
+        -:  269:
+      168:  270:        command = parse_command(text);
+call    0 returned 168
+        -:  271:
+      168:  272:        if (command == CMD_LOGIN)
+branch  0 taken 36 (fallthrough)
+branch  1 taken 132
+        -:  273:        {
+       36:  274:            handle_login();
+call    0 returned 33
+       33:  275:            continue;
+        -:  276:        }
+        -:  277:
+      132:  278:        if (!session.logged_in)
+branch  0 taken 3 (fallthrough)
+branch  1 taken 129
+        -:  279:        {
+        3:  280:            printf("Login required.\n");
+call    0 returned 3
+        3:  281:            continue;
+        -:  282:        }
+        -:  283:
+      129:  284:        switch (command)
+branch  0 taken 24
+branch  1 taken 37
+branch  2 taken 66
+branch  3 taken 2
+        -:  285:        {
+       24:  286:        case CMD_LOGOUT:
+       24:  287:            if (save_files(&bank, ACCOUNTS_FILE, HISTORY_FILE) != FILE_OK)
+call    0 returned 24
+branch  1 taken 1 (fallthrough)
+branch  2 taken 23
+        -:  288:            {
+        1:  289:                printf("Could not save the files.\n");
+call    0 returned 1
+        1:  290:                return 1;
+        -:  291:            }
+       23:  292:            session_logout(&session);
+call    0 returned 23
+       23:  293:            printf("Logout successful.\n");
+call    0 returned 23
+       23:  294:            return 0;
+        -:  295:
+       37:  296:        case CMD_CREATE:
+        -:  297:        case CMD_DELETE:
+        -:  298:        case CMD_DISABLE:
+        -:  299:        case CMD_CHANGEPLAN:
+       37:  300:            handle_admin_command(command);
+call    0 returned 37
+       37:  301:            break;
+        -:  302:
+       66:  303:        case CMD_WITHDRAWAL:
+        -:  304:        case CMD_TRANSFER:
+        -:  305:        case CMD_PAYBILL:
+        -:  306:        case CMD_DEPOSIT:
+       66:  307:            handle_transaction(command);
+call    0 returned 66
+       66:  308:            break;
+        -:  309:
+        2:  310:        default:
+        2:  311:            printf("Invalid command.\n");
+call    0 returned 2
+        -:  312:        }
+        -:  313:    }
+        -:  314:}

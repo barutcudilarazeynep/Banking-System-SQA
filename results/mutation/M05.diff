@@ -1,0 +1,4 @@
+54c54
+<     if (balance < 0 || balance > MAX_BALANCE)
+---
+>     if (balance < 0 || balance >= MAX_BALANCE)

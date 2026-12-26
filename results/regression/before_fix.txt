@@ -1,0 +1,31 @@
+Regression tests run against the program as it was BEFORE the fixes (previous version of the source).
+
+ST-11 | Regression: invalid UTF-8 in accounts.csv | FAIL: exit-code=0 console
+ST-13 | Regression: transaction count limit | FAIL: console exit-code=1 console2 accounts.csv transactions.csv
+
+ST-13, second session of the old program:
+--- BANKING SYSTEM ---
+
+Command: Mode (admin/standard): Cannot load accounts.csv (line 2). Program stopped.
+
+accounts.csv left by the old program:
+account_id,owner,status,balance,plan,transaction_count
+00001,Ali,A,7.90,SP,1000000000
+
+Module checks on the old validation.c:
+V24 | is_valid_name("\x80") | expected=0 | actual=0 | PASS
+V25 | is_valid_name("Ali\xC5") | expected=0 | actual=1 | FAIL
+V26 | is_valid_name("Ay\x9F" "e") | expected=0 | actual=1 | FAIL
+V27 | is_valid_name("\xC0\xAF") | expected=0 | actual=1 | FAIL
+V28 | is_valid_name("\xE0\x80\x80") | expected=0 | actual=1 | FAIL
+V29 | is_valid_name("\xED\xA0\x80") | expected=0 | actual=1 | FAIL
+V90 | is_valid_name("\xF4\x90\x80\x80") | expected=0 | actual=1 | FAIL
+V91 | is_valid_name("\xF0\x80\x80\x80") | expected=0 | actual=1 | FAIL
+V95 | is_valid_name("\xF5\x80\x80\x80") | expected=0 | actual=1 | FAIL
+TOTAL pass=1 fail=8
+
+D-04, the new tests on the program before the amount fix:
+V36 | amt("999999999999999999999") | expected=100000000 (100000000) | actual=10000000 | FAIL
+V96 | amt("100001.00") | expected=10000100 (10000100) | actual=10000000 | FAIL
+V97 | amt("500000") | expected=50000000 (50000000) | actual=10000000 | FAIL
+ST-23 | Very large deposits are rejected, not read as a smaller amount | FAIL: console accounts.csv transactions.csv

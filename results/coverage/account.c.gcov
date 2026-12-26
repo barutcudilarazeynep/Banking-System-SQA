@@ -1,0 +1,249 @@
+        -:    0:Source:src/account.c
+        -:    0:Graph:/tmp/tmp.sbPvRMH0E0/account.gcno
+        -:    0:Data:/tmp/tmp.sbPvRMH0E0/account.gcda
+        -:    0:Runs:33
+        -:    1:#include <string.h>
+        -:    2:#include "account.h"
+        -:    3:#include "session.h"
+        -:    4:#include "validation.h"
+        -:    5:
+function find_account called 1143 returned 100% blocks executed 100%
+     1143:    6:Account *find_account(Bank *bank, const char *id)
+        -:    7:{
+   103292:    8:    for (int i = 0; i < bank->account_count; i++)
+branch  0 taken 103065
+branch  1 taken 227 (fallthrough)
+        -:    9:    {
+   103065:   10:        if (strcmp(bank->accounts[i].id, id) == 0)
+branch  0 taken 916 (fallthrough)
+branch  1 taken 102149
+      916:   11:            return &bank->accounts[i];
+        -:   12:    }
+        -:   13:
+      227:   14:    return NULL;
+        -:   15:}
+        -:   16:
+        -:   17:/* A deleted number cannot be used again in this session (FR-07) */
+function was_deleted called 12 returned 100% blocks executed 100%
+       12:   18:static int was_deleted(const Bank *bank, const char *id)
+        -:   19:{
+    10017:   20:    for (int i = 0; i < bank->history_count; i++)
+branch  0 taken 10007
+branch  1 taken 10 (fallthrough)
+        -:   21:    {
+    10007:   22:        if (bank->history[i].command == CMD_DELETE
+branch  0 taken 5 (fallthrough)
+branch  1 taken 10002
+        5:   23:            && strcmp(bank->history[i].account_id, id) == 0)
+branch  0 taken 2 (fallthrough)
+branch  1 taken 3
+        2:   24:            return 1;
+        -:   25:    }
+        -:   26:
+       10:   27:    return 0;
+        -:   28:}
+        -:   29:
+        -:   30:/* Caller must check that the history is not full */
+function add_record called 25 returned 100% blocks executed 100%
+       25:   31:static void add_record(Bank *bank, CommandType command, const char *id,
+        -:   32:                       const char *owner, long amount)
+        -:   33:{
+       25:   34:    Record *record = &bank->history[bank->history_count++];
+        -:   35:
+       25:   36:    memset(record, 0, sizeof(*record));
+       25:   37:    record->command = command;
+       25:   38:    strcpy(record->account_id, id);
+       25:   39:    strcpy(record->owner, owner);
+       25:   40:    record->amount = amount;
+       25:   41:}
+        -:   42:
+function create_account called 23 returned 100% blocks executed 100%
+       23:   43:Result create_account(Bank *bank, const Session *session,
+        -:   44:                      const char *id, const char *owner, long balance)
+        -:   45:{
+        -:   46:    Account *account;
+        -:   47:
+       23:   48:    if (!session->logged_in || !session->is_admin)
+branch  0 taken 22 (fallthrough)
+branch  1 taken 1
+branch  2 taken 1 (fallthrough)
+branch  3 taken 21
+        2:   49:        return ERR_NOT_ADMIN;
+       21:   50:    if (!is_valid_account_id(id))
+call    0 returned 21
+branch  1 taken 1 (fallthrough)
+branch  2 taken 20
+        1:   51:        return ERR_INVALID_ID;
+       20:   52:    if (!is_valid_name(owner))
+call    0 returned 20
+branch  1 taken 3 (fallthrough)
+branch  2 taken 17
+        3:   53:        return ERR_INVALID_OWNER;
+       17:   54:    if (balance < 0 || balance > MAX_BALANCE)
+branch  0 taken 16 (fallthrough)
+branch  1 taken 1
+branch  2 taken 2 (fallthrough)
+branch  3 taken 14
+        3:   55:        return ERR_INVALID_BALANCE;
+       14:   56:    if (find_account(bank, id) != NULL || was_deleted(bank, id))
+call    0 returned 14
+branch  1 taken 12 (fallthrough)
+branch  2 taken 2
+call    3 returned 12
+branch  4 taken 2 (fallthrough)
+branch  5 taken 10
+        4:   57:        return ERR_ID_USED;
+       10:   58:    if (bank->account_count >= MAX_ACCOUNTS)
+branch  0 taken 1 (fallthrough)
+branch  1 taken 9
+        1:   59:        return ERR_FULL;
+        9:   60:    if (bank->history_count >= MAX_HISTORY)
+branch  0 taken 1 (fallthrough)
+branch  1 taken 8
+        1:   61:        return ERR_HISTORY_FULL;
+        -:   62:
+        8:   63:    account = &bank->accounts[bank->account_count++];
+        -:   64:
+        8:   65:    memset(account, 0, sizeof(*account));
+        8:   66:    strcpy(account->id, id);
+        8:   67:    strcpy(account->owner, owner);
+        8:   68:    account->status = STATUS_ACTIVE;
+        8:   69:    account->balance = balance;
+        8:   70:    account->plan = PLAN_SP;
+        8:   71:    account->transaction_count = 1;
+        8:   72:    account->created_this_session = 1;
+        -:   73:
+        8:   74:    add_record(bank, CMD_CREATE, id, owner, balance);
+call    0 returned 8
+        -:   75:
+        8:   76:    return RESULT_OK;
+        -:   77:}
+        -:   78:
+        -:   79:/* Common checks for delete, disable and changeplan */
+function check_admin_account called 35 returned 100% blocks executed 100%
+       35:   80:static Result check_admin_account(Bank *bank, const Session *session,
+        -:   81:                                  const char *id, const char *owner,
+        -:   82:                                  Account **found)
+        -:   83:{
+        -:   84:    Account *account;
+        -:   85:
+       35:   86:    if (!session->logged_in || !session->is_admin)
+branch  0 taken 34 (fallthrough)
+branch  1 taken 1
+branch  2 taken 1 (fallthrough)
+branch  3 taken 33
+        2:   87:        return ERR_NOT_ADMIN;
+        -:   88:
+       33:   89:    account = find_account(bank, id);
+call    0 returned 33
+        -:   90:
+       33:   91:    if (account == NULL)
+branch  0 taken 2 (fallthrough)
+branch  1 taken 31
+        2:   92:        return ERR_NOT_FOUND;
+       31:   93:    if (!is_account_owner(session, account, owner))
+call    0 returned 31
+branch  1 taken 2 (fallthrough)
+branch  2 taken 29
+        2:   94:        return ERR_OWNER_MISMATCH;
+       29:   95:    if (account->created_this_session)
+branch  0 taken 2 (fallthrough)
+branch  1 taken 27
+        2:   96:        return ERR_NEW_ACCOUNT;
+       27:   97:    if (bank->history_count >= MAX_HISTORY)
+branch  0 taken 1 (fallthrough)
+branch  1 taken 26
+        1:   98:        return ERR_HISTORY_FULL;
+        -:   99:
+       26:  100:    *found = account;
+        -:  101:
+       26:  102:    return RESULT_OK;
+        -:  103:}
+        -:  104:
+function delete_account called 16 returned 100% blocks executed 100%
+       16:  105:Result delete_account(Bank *bank, const Session *session,
+        -:  106:                      const char *id, const char *owner)
+        -:  107:{
+        -:  108:    Account *account;
+       16:  109:    Result result = check_admin_account(bank, session, id, owner, &account);
+call    0 returned 16
+        -:  110:    int index;
+        -:  111:
+       16:  112:    if (result != RESULT_OK)
+branch  0 taken 6 (fallthrough)
+branch  1 taken 10
+        6:  113:        return result;
+        -:  114:
+       10:  115:    add_record(bank, CMD_DELETE, id, "", 0);
+call    0 returned 10
+        -:  116:
+        -:  117:    /* Remove from the list; earlier Account pointers become invalid */
+       10:  118:    index = (int)(account - bank->accounts);
+       10:  119:    memmove(account, account + 1,
+       10:  120:            (size_t)(bank->account_count - index - 1) * sizeof(Account));
+       10:  121:    bank->account_count--;
+        -:  122:
+       10:  123:    return RESULT_OK;
+        -:  124:}
+        -:  125:
+function disable_account called 9 returned 100% blocks executed 100%
+        9:  126:Result disable_account(Bank *bank, const Session *session,
+        -:  127:                       const char *id, const char *owner)
+        -:  128:{
+        -:  129:    Account *account;
+        9:  130:    Result result = check_admin_account(bank, session, id, owner, &account);
+call    0 returned 9
+        -:  131:
+        9:  132:    if (result != RESULT_OK)
+branch  0 taken 2 (fallthrough)
+branch  1 taken 7
+        2:  133:        return result;
+        7:  134:    if (account->status != STATUS_ACTIVE)
+branch  0 taken 2 (fallthrough)
+branch  1 taken 5
+        2:  135:        return ERR_DISABLED;
+        5:  136:    if (account->transaction_count >= MAX_TX_COUNT)
+branch  0 taken 2 (fallthrough)
+branch  1 taken 3
+        2:  137:        return ERR_COUNT_MAX;
+        -:  138:
+        3:  139:    account->status = STATUS_DISABLED;
+        3:  140:    account->transaction_count++;
+        3:  141:    add_record(bank, CMD_DISABLE, id, "", 0);
+call    0 returned 3
+        -:  142:
+        3:  143:    return RESULT_OK;
+        -:  144:}
+        -:  145:
+function change_plan called 10 returned 100% blocks executed 100%
+       10:  146:Result change_plan(Bank *bank, const Session *session,
+        -:  147:                   const char *id, const char *owner)
+        -:  148:{
+        -:  149:    Account *account;
+       10:  150:    Result result = check_admin_account(bank, session, id, owner, &account);
+call    0 returned 10
+        -:  151:
+       10:  152:    if (result != RESULT_OK)
+branch  0 taken 1 (fallthrough)
+branch  1 taken 9
+        1:  153:        return result;
+        9:  154:    if (account->status != STATUS_ACTIVE)
+branch  0 taken 2 (fallthrough)
+branch  1 taken 7
+        2:  155:        return ERR_DISABLED;
+        7:  156:    if (account->plan != PLAN_SP)
+branch  0 taken 2 (fallthrough)
+branch  1 taken 5
+        2:  157:        return ERR_PLAN;
+        5:  158:    if (account->transaction_count >= MAX_TX_COUNT)
+branch  0 taken 1 (fallthrough)
+branch  1 taken 4
+        1:  159:        return ERR_COUNT_MAX;
+        -:  160:
+        4:  161:    account->plan = PLAN_NP;
+        4:  162:    account->transaction_count++;
+        4:  163:    add_record(bank, CMD_CHANGEPLAN, id, "", 0);
+call    0 returned 4
+        -:  164:
+        4:  165:    return RESULT_OK;
+        -:  166:}

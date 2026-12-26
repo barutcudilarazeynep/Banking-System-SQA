@@ -1,0 +1,10 @@
+ID | type | assigned to | file | change | initial | final | tests that kill it
+M01 | value | Dilara | src/common.h | name limit 20 -> 21 | KILLED | KILLED | TC-N04 V12 
+M02 | decision | Dilara | src/file_io.c | loaded balance > max -> >= | KILLED | KILLED | F06 F07 F08 F09 F10 ST-03 ST-04 
+M03 | statement | Dilara | src/file_io.c | accounts not sorted before saving | KILLED | KILLED | F41 F44 F51 F62 ST-14 
+M04 | value | Berra | src/account.c | new account count 1 -> 0 | KILLED | KILLED | AT-02 ST-05 ST-12 ST-14 TC-C03 
+M05 | decision | Berra | src/account.c | initial balance > max -> >= | KILLED | KILLED | TC-C06 TC-C11 
+M06 | statement | Berra | src/account.c | disable does not set status | KILLED | KILLED | AT-02 ST-05 TC-S02 TC-S03 TC-S04 
+M07 | value | Buse | src/transaction.c | smallest amount 0 -> 1 | KILLED | KILLED | ST-03 ST-04 TC-A02 TC-A03 TC-H02 TC-P02 TC-P03 TC-P04 TC-P05 TC-P06 TC-T02 TC-T03 TC-T04 TC-T05 TC-T06 TC-T07 TC-W02 TC-W03 TC-W07 TC-W08 TC-W09 TC-W10 
+M08 | decision | Buse | src/transaction.c | withdrawal funds > -> >= | KILLED | KILLED | ST-04 TC-W04 
+M09 | statement | Buse | src/transaction.c | target balance not increased | KILLED | KILLED | AT-01 ST-02 ST-03 ST-15 TC-E05 TC-R01 TC-T01 

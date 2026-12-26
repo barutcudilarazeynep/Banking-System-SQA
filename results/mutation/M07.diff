@@ -1,0 +1,4 @@
+80c80
+<     if (amount <= 0) return TX_BAD_AMOUNT;
+---
+>     if (amount <= 1) return TX_BAD_AMOUNT;

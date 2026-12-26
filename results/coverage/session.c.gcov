@@ -1,0 +1,109 @@
+        -:    0:Source:src/session.c
+        -:    0:Graph:/tmp/tmp.sbPvRMH0E0/session.gcno
+        -:    0:Data:/tmp/tmp.sbPvRMH0E0/session.gcda
+        -:    0:Runs:33
+        -:    1:#include <string.h>
+        -:    2:#include "session.h"
+        -:    3:
+function is_usable_account called 23 returned 100% blocks executed 100%
+       23:    4:int is_usable_account(const Account *account)
+        -:    5:{
+       23:    6:    return account->status == STATUS_ACTIVE && !account->created_this_session;
+branch  0 taken 18 (fallthrough)
+branch  1 taken 5
+branch  2 taken 17 (fallthrough)
+branch  3 taken 1
+        -:    7:}
+        -:    8:
+function is_account_owner called 832 returned 100% blocks executed 100%
+      832:    9:int is_account_owner(const Session *session, const Account *account,
+        -:   10:                     const char *admin_owner)
+        -:   11:{
+      832:   12:    const char *name = session->is_admin ? admin_owner : session->owner;
+branch  0 taken 777 (fallthrough)
+branch  1 taken 55
+        -:   13:
+      832:   14:    return name != NULL && strcmp(account->owner, name) == 0;
+branch  0 taken 831 (fallthrough)
+branch  1 taken 1
+branch  2 taken 461 (fallthrough)
+branch  3 taken 370
+        -:   15:}
+        -:   16:
+function session_login called 50 returned 100% blocks executed 100%
+       50:   17:int session_login(Session *session, const Bank *bank,
+        -:   18:                  int is_admin, const char *owner)
+        -:   19:{
+       50:   20:    if (session->logged_in)
+branch  0 taken 2 (fallthrough)
+branch  1 taken 48
+        2:   21:        return 0;
+        -:   22:
+       48:   23:    if (is_admin)
+branch  0 taken 24 (fallthrough)
+branch  1 taken 24
+        -:   24:    {
+       24:   25:        memset(session, 0, sizeof(*session));
+       24:   26:        session->logged_in = 1;
+       24:   27:        session->is_admin = 1;
+       24:   28:        return 1;
+        -:   29:    }
+        -:   30:
+       24:   31:    if (owner == NULL)
+branch  0 taken 1 (fallthrough)
+branch  1 taken 23
+        1:   32:        return 0;
+        -:   33:
+       55:   34:    for (int i = 0; i < bank->account_count; i++)
+branch  0 taken 46
+branch  1 taken 9 (fallthrough)
+        -:   35:    {
+       46:   36:        const Account *account = &bank->accounts[i];
+        -:   37:
+       46:   38:        if (strcmp(account->owner, owner) == 0 && is_usable_account(account))
+branch  0 taken 19 (fallthrough)
+branch  1 taken 27
+call    2 returned 19
+branch  3 taken 14 (fallthrough)
+branch  4 taken 5
+        -:   39:        {
+       14:   40:            memset(session, 0, sizeof(*session));
+       14:   41:            session->logged_in = 1;
+       14:   42:            strcpy(session->owner, account->owner);
+       14:   43:            return 1;
+        -:   44:        }
+        -:   45:    }
+        -:   46:
+        9:   47:    return 0;
+        -:   48:}
+        -:   49:
+function session_logout called 25 returned 100% blocks executed 100%
+       25:   50:int session_logout(Session *session)
+        -:   51:{
+       25:   52:    if (!session->logged_in)
+branch  0 taken 1 (fallthrough)
+branch  1 taken 24
+        1:   53:        return 0;
+        -:   54:
+       24:   55:    memset(session, 0, sizeof(*session));
+        -:   56:
+       24:   57:    return 1;
+        -:   58:}
+        -:   59:
+function can_use_account called 6 returned 100% blocks executed 100%
+        6:   60:int can_use_account(const Session *session, const Account *account,
+        -:   61:                    const char *owner)
+        -:   62:{
+        6:   63:    if (!session->logged_in || account == NULL || !is_usable_account(account))
+branch  0 taken 5 (fallthrough)
+branch  1 taken 1
+branch  2 taken 4 (fallthrough)
+branch  3 taken 1
+call    4 returned 4
+branch  5 taken 1 (fallthrough)
+branch  6 taken 3
+        3:   64:        return 0;
+        -:   65:
+        3:   66:    return is_account_owner(session, account, owner);
+call    0 returned 3
+        -:   67:}

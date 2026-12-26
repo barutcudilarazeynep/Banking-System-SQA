@@ -1,0 +1,8 @@
+TC-E02 withdraw 300.01 | W("00001", 30001) | expected=TX_LIMIT (9), nothing changed | actual=0, STATE CHANGED | FAIL
+TC-E05 final state | BAL(0) == 114985 && BAL(1) == 40000 && bank.accounts[0].transaction_count == 3 && bank.accounts[1].transaction_count == 1 && bank.history_count == 3 | expected=1 (1) | actual=0 | FAIL
+TC-W02 limit+1 cumulative | W("00001", 1) | expected=TX_LIMIT (9), nothing changed | actual=0, STATE CHANGED | FAIL
+TC-W03 limit shared by accounts | W("00004", 1) | expected=TX_LIMIT (9), nothing changed | actual=0, STATE CHANGED | FAIL
+TC-PR05 limit before funds | W("00001", 50001) | expected=TX_LIMIT (9), nothing changed | actual=10, nothing changed | FAIL
+ST-02 | Worked example of section 4.3 | FAIL: console accounts.csv transactions.csv
+ST-03 | Inclusive session limits shared by accounts with the same owner name | FAIL: console accounts.csv transactions.csv
+TOTAL: 350 passed, 7 failed

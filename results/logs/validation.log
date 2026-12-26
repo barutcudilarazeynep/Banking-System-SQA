@@ -1,0 +1,77 @@
+V01 | is_valid_account_id("00001") | expected=1 (1) | actual=1 | PASS
+V02 | is_valid_account_id("99999") | expected=1 (1) | actual=1 | PASS
+V03 | is_valid_account_id("00000") | expected=0 (0) | actual=0 | PASS
+V04 | is_valid_account_id("1234") | expected=0 (0) | actual=0 | PASS
+V05 | is_valid_account_id("123456") | expected=0 (0) | actual=0 | PASS
+V06 | is_valid_account_id("12X45") | expected=0 (0) | actual=0 | PASS
+V07 | is_valid_account_id("") | expected=0 (0) | actual=0 | PASS
+V08 | is_valid_account_id(NULL) | expected=0 (0) | actual=0 | PASS
+V10 | is_valid_name("A") | expected=1 (1) | actual=1 | PASS
+V11 | is_valid_name("abcdefghijklmnopqrst") | expected=1 (1) | actual=1 | PASS
+V12 | is_valid_name("abcdefghijklmnopqrstu") | expected=0 (0) | actual=0 | PASS
+V13 | is_valid_name("") | expected=0 (0) | actual=0 | PASS
+V14 | is_valid_name("   ") | expected=0 (0) | actual=0 | PASS
+V15 | is_valid_name("Ali Can") | expected=1 (1) | actual=1 | PASS
+V16 | is_valid_name("Ali,Can") | expected=0 (0) | actual=0 | PASS
+V17 | is_valid_name("Ali\"Can") | expected=0 (0) | actual=0 | PASS
+V18 | is_valid_name("Ali\n") | expected=0 (0) | actual=0 | PASS
+V19 | is_valid_name("Ali\r") | expected=0 (0) | actual=0 | PASS
+V20 | is_valid_name("Ay\xC5\x9F" "e") | expected=1 (1) | actual=1 | PASS
+V21 | is_valid_name(NULL) | expected=0 (0) | actual=0 | PASS
+V22 | is_valid_name(overflow) | expected=0 (0) | actual=0 | PASS
+V23 | is_valid_name("Al") | expected=1 (1) | actual=1 | PASS
+V24 | is_valid_name("\x80") | expected=0 (0) | actual=0 | PASS
+V25 | is_valid_name("Ali\xC5") | expected=0 (0) | actual=0 | PASS
+V26 | is_valid_name("Ay\x9F" "e") | expected=0 (0) | actual=0 | PASS
+V27 | is_valid_name("\xC0\xAF") | expected=0 (0) | actual=0 | PASS
+V28 | is_valid_name("\xE0\x80\x80") | expected=0 (0) | actual=0 | PASS
+V29 | is_valid_name("\xED\xA0\x80") | expected=0 (0) | actual=0 | PASS
+V90 | is_valid_name("\xF4\x90\x80\x80") | expected=0 (0) | actual=0 | PASS
+V91 | is_valid_name("\xF0\x80\x80\x80") | expected=0 (0) | actual=0 | PASS
+V92 | is_valid_name("\xC3\xA7\xC4\x9F\xC4\xB1\xC3\xB6\xC5\x9F\xC3\xBC\xC3\x87\xC4\x9E\xC4\xB0\xC3\x96\xC5\x9E\xC3\x9C") | expected=1 (1) | actual=1 | PASS
+V93 | is_valid_name("\xE2\x82\xAC") | expected=1 (1) | actual=1 | PASS
+V94 | is_valid_name("\xF0\x9F\x98\x80") | expected=1 (1) | actual=1 | PASS
+V95 | is_valid_name("\xF5\x80\x80\x80") | expected=0 (0) | actual=0 | PASS
+V30 | amt("0") | expected=0 (0) | actual=0 | PASS
+V31 | amt("0.01") | expected=1 (1) | actual=1 | PASS
+V32 | amt("12.5") | expected=1250 (1250) | actual=1250 | PASS
+V33 | amt("99999.98") | expected=9999998 (9999998) | actual=9999998 | PASS
+V34 | amt("99999.99") | expected=9999999 (9999999) | actual=9999999 | PASS
+V35 | amt("100000.00") | expected=10000000 (10000000) | actual=10000000 | PASS
+V36 | amt("999999999999999999999") | expected=100000000 (100000000) | actual=100000000 | PASS
+V96 | amt("100001.00") | expected=10000100 (10000100) | actual=10000100 | PASS
+V97 | amt("500000") | expected=50000000 (50000000) | actual=50000000 | PASS
+V37 | amt("") | expected=-1 (-1) | actual=-1 | PASS
+V38 | amt("abc") | expected=-1 (-1) | actual=-1 | PASS
+V39 | amt("-5") | expected=-1 (-1) | actual=-1 | PASS
+V40 | amt(".5") | expected=-1 (-1) | actual=-1 | PASS
+V41 | amt("5.") | expected=-1 (-1) | actual=-1 | PASS
+V42 | amt("5.123") | expected=-1 (-1) | actual=-1 | PASS
+V43 | amt("5,50") | expected=-1 (-1) | actual=-1 | PASS
+V44 | amt(NULL) | expected=-1 (-1) | actual=-1 | PASS
+V45 | parse_amount("5", NULL) | expected=0 (0) | actual=0 | PASS
+V46 | (parse_amount("1x", &k), k) | expected=777 (777) | actual=777 | PASS
+V50 | parse_command("login") | expected=CMD_LOGIN (1) | actual=1 | PASS
+V51 | parse_command("logout") | expected=CMD_LOGOUT (2) | actual=2 | PASS
+V52 | parse_command("withdrawal") | expected=CMD_WITHDRAWAL (3) | actual=3 | PASS
+V53 | parse_command("transfer") | expected=CMD_TRANSFER (4) | actual=4 | PASS
+V54 | parse_command("paybill") | expected=CMD_PAYBILL (5) | actual=5 | PASS
+V55 | parse_command("deposit") | expected=CMD_DEPOSIT (6) | actual=6 | PASS
+V56 | parse_command("create") | expected=CMD_CREATE (7) | actual=7 | PASS
+V57 | parse_command("delete") | expected=CMD_DELETE (8) | actual=8 | PASS
+V58 | parse_command("disable") | expected=CMD_DISABLE (9) | actual=9 | PASS
+V59 | parse_command("changeplan") | expected=CMD_CHANGEPLAN (10) | actual=10 | PASS
+V60 | parse_command("DEPOSIT") | expected=CMD_INVALID (0) | actual=0 | PASS
+V61 | parse_command("") | expected=CMD_INVALID (0) | actual=0 | PASS
+V62 | parse_command(NULL) | expected=CMD_INVALID (0) | actual=0 | PASS
+V70 | is_valid_role("admin") | expected=1 (1) | actual=1 | PASS
+V71 | is_valid_role("standard") | expected=1 (1) | actual=1 | PASS
+V72 | is_valid_role("root") | expected=0 (0) | actual=0 | PASS
+V73 | is_valid_role(NULL) | expected=0 (0) | actual=0 | PASS
+V80 | is_valid_company("EC") | expected=1 (1) | actual=1 | PASS
+V81 | is_valid_company("CQ") | expected=1 (1) | actual=1 | PASS
+V82 | is_valid_company("FI") | expected=1 (1) | actual=1 | PASS
+V83 | is_valid_company("ec") | expected=0 (0) | actual=0 | PASS
+V84 | is_valid_company("XX") | expected=0 (0) | actual=0 | PASS
+V85 | is_valid_company(NULL) | expected=0 (0) | actual=0 | PASS
+TOTAL pass=76 fail=0

@@ -1,0 +1,62 @@
+TC-F01 SP fee | calculate_fee(PLAN_SP) | expected=5 (5) | actual=5 | PASS
+TC-F02 NP fee | calculate_fee(PLAN_NP) | expected=10 (10) | actual=10 | PASS
+TC-E01 withdraw 200 | W("00001", 20000) | expected=TX_OK (0) | actual=0 | PASS
+TC-E02 withdraw 300.01 | W("00001", 30001) | expected=TX_LIMIT (9), nothing changed | actual=9, nothing changed | PASS
+TC-E03 transfer 100 | T("00001", "00002", 10000) | expected=TX_OK (0) | actual=0 | PASS
+TC-E04 paybill EC 50 | P("00001", "EC", 5000) | expected=TX_OK (0) | actual=0 | PASS
+TC-E05 final state | BAL(0) == 114985 && BAL(1) == 40000 && bank.accounts[0].transaction_count == 3 && bank.accounts[1].transaction_count == 1 && bank.history_count == 3 | expected=1 (1) | actual=1 | PASS
+TC-W01 exact limit | W("00001", 50000) | expected=TX_OK (0) | actual=0 | PASS
+TC-W02 limit+1 cumulative | W("00001", 1) | expected=TX_LIMIT (9), nothing changed | actual=9, nothing changed | PASS
+TC-W03 limit shared by accounts | W("00004", 1) | expected=TX_LIMIT (9), nothing changed | actual=9, nothing changed | PASS
+TC-W04 balance to zero | W("00001", 50000) == TX_OK && BAL(0) == 0 | expected=1 (1) | actual=1 | PASS
+TC-W05 one kurus short | W("00001", 50000) | expected=TX_INSUFFICIENT (10), nothing changed | actual=10, nothing changed | PASS
+TC-W06 zero amount | W("00001", 0) | expected=TX_BAD_AMOUNT (2), nothing changed | actual=2, nothing changed | PASS
+TC-W07 not found | W("99999", 1) | expected=TX_NOT_FOUND (5), nothing changed | actual=5, nothing changed | PASS
+TC-W08 other owner | W("00002", 1) | expected=TX_NOT_OWNER (6), nothing changed | actual=6, nothing changed | PASS
+TC-W09 disabled | W("00003", 1) | expected=TX_DISABLED (8), nothing changed | actual=8, nothing changed | PASS
+TC-W10 new account | W("00001", 1) | expected=TX_NEW_ACCOUNT (7), nothing changed | actual=7, nothing changed | PASS
+TC-W11 not logged in | W("00001", 1) | expected=TX_NOT_LOGGED_IN (1), nothing changed | actual=1, nothing changed | PASS
+TC-D01 deposit | D("00001", 10000) == TX_OK && BAL(0) == 159995 | expected=1 (1) | actual=1 | PASS
+TC-D02 reach max | D("00001", 100) == TX_OK && BAL(0) == MAX_BALANCE | expected=1 (1) | actual=1 | PASS
+TC-D03 above max | D("00001", 6) | expected=TX_BALANCE_MAX (11), nothing changed | actual=11, nothing changed | PASS
+TC-D04 fee makes negative | D("00001", 4) | expected=TX_INSUFFICIENT (10), nothing changed | actual=10, nothing changed | PASS
+TC-D05 amount equals fee | D("00001", 5) == TX_OK && BAL(0) == 0 | expected=1 (1) | actual=1 | PASS
+TC-T01 exact limit | T("00004", "00002", 100000) == TX_OK && BAL(3) == 399990 && BAL(1) == 130000 | expected=1 (1) | actual=1 | PASS
+TC-T02 above limit | T("00001", "00002", 1) | expected=TX_LIMIT (9), nothing changed | actual=9, nothing changed | PASS
+TC-T03 same account | T("00001", "00001", 1) | expected=TX_SAME_ACCOUNT (4), nothing changed | actual=4, nothing changed | PASS
+TC-T04 target missing | T("00001", "99999", 1) | expected=TX_NOT_FOUND (5), nothing changed | actual=5, nothing changed | PASS
+TC-T05 target disabled | T("00001", "00003", 1) | expected=TX_DISABLED (8), nothing changed | actual=8, nothing changed | PASS
+TC-T06 target new | T("00001", "00002", 1) | expected=TX_NEW_ACCOUNT (7), nothing changed | actual=7, nothing changed | PASS
+TC-T07 target max | T("00001", "00002", 1) | expected=TX_BALANCE_MAX (11), nothing changed | actual=11, nothing changed | PASS
+TC-T08 insufficient | T("00001", "00002", 96) | expected=TX_INSUFFICIENT (10), nothing changed | actual=10, nothing changed | PASS
+TC-P01 exact limit | P("00004", "EC", 200000) | expected=TX_OK (0) | actual=0 | PASS
+TC-P02 above limit | P("00004", "EC", 1) | expected=TX_LIMIT (9), nothing changed | actual=9, nothing changed | PASS
+TC-P03 other company | P("00004", "CQ", 1) | expected=TX_OK (0) | actual=0 | PASS
+TC-P04 third company | P("00004", "FI", 1) | expected=TX_OK (0) | actual=0 | PASS
+TC-P05 bad company | P("00004", "XX", 1) | expected=TX_BAD_COMPANY (3), nothing changed | actual=3, nothing changed | PASS
+TC-P06 lowercase | P("00004", "ec", 1) | expected=TX_BAD_COMPANY (3), nothing changed | actual=3, nothing changed | PASS
+TC-P07 insufficient | P("00001", "EC", 96) | expected=TX_INSUFFICIENT (10), nothing changed | actual=10, nothing changed | PASS
+TC-A01 admin exempt | do_withdrawal(&bank, &s, "Ahmet", "00004", 60000) == TX_OK && BAL(3) == 439990 && s.withdrawn == 0 | expected=1 (1) | actual=1 | PASS
+TC-A02 admin wrong name | do_withdrawal(&bank, &s, "ahmet", "00004", 1) | expected=TX_NOT_OWNER (6), nothing changed | actual=6, nothing changed | PASS
+TC-H01 history fields | T("00001", "00002", 100) == TX_OK && bank.history[0].command == CMD_TRANSFER && strcmp(bank.history[0].account_id, "00001") == 0 && strcmp(bank.history[0].target_id, "00002") == 0 && bank.history[0].amount == 100 && bank.history[0].owner[0] == '\0' | expected=1 (1) | actual=1 | PASS
+TC-H02 history full | W("00001", 1) | expected=TX_HISTORY_FULL (12), nothing changed | actual=12, nothing changed | PASS
+TC-M01 every status has message | msg_ok | expected=1 (1) | actual=1 | PASS
+TC-M02 unknown status | strcmp(tx_message((TxStatus)99), "Error: unknown status.") | expected=0 (0) | actual=0 | PASS
+TC-A03 admin no name | W("00001", 1) | expected=TX_NOT_OWNER (6), nothing changed | actual=6, nothing changed | PASS
+TC-A04 admin transfer | do_transfer(&bank, &s, "Ahmet", "00004", "00002", 150000) == TX_OK && s.transferred == 0 | expected=1 (1) | actual=1 | PASS
+TC-A05 admin paybill | do_paybill(&bank, &s, "Ahmet", "00004", "EC", 250000) == TX_OK && s.paid[0] == 0 | expected=1 (1) | actual=1 | PASS
+TC-D06 deposit zero | D("00001", 0) | expected=TX_BAD_AMOUNT (2), nothing changed | actual=2, nothing changed | PASS
+TC-T09 transfer zero | T("00001", "00002", 0) | expected=TX_BAD_AMOUNT (2), nothing changed | actual=2, nothing changed | PASS
+TC-P08 paybill zero | P("00001", "EC", 0) | expected=TX_BAD_AMOUNT (2), nothing changed | actual=2, nothing changed | PASS
+TC-R01 1000 random ops, seed 12345 | bad | expected=0 (0) | actual=0 | PASS
+TC-D07 large deposit | D("00001", 5000000) == TX_OK && BAL(0) == 5149995 | expected=1 (1) | actual=1 | PASS
+TC-PR01 login before amount | W("00001", 0) | expected=TX_NOT_LOGGED_IN (1), nothing changed | actual=1, nothing changed | PASS
+TC-PR02 amount before account | W("99999", 0) | expected=TX_BAD_AMOUNT (2), nothing changed | actual=2, nothing changed | PASS
+TC-PR03 owner before limit | W("00002", 50001) | expected=TX_NOT_OWNER (6), nothing changed | actual=6, nothing changed | PASS
+TC-PR04 status before limit | W("00003", 50001) | expected=TX_DISABLED (8), nothing changed | actual=8, nothing changed | PASS
+TC-PR05 limit before funds | W("00001", 50001) | expected=TX_LIMIT (9), nothing changed | actual=9, nothing changed | PASS
+TC-RG01 withdrawal at count limit | W("00001", 100) | expected=TX_COUNT_MAX (13), nothing changed | actual=13, nothing changed | PASS
+TC-RG02 deposit at count limit | D("00001", 100) | expected=TX_COUNT_MAX (13), nothing changed | actual=13, nothing changed | PASS
+TC-RG03 transfer target at count limit | T("00001", "00002", 100) | expected=TX_COUNT_MAX (13), nothing changed | actual=13, nothing changed | PASS
+TC-RG04 last allowed transaction | W("00001", 100) | expected=TX_OK (0) | actual=0 | PASS
+TOTAL pass=61 fail=0

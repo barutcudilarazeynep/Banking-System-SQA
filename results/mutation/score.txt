@@ -1,0 +1,3 @@
+Valid mutants 9, equivalent 0
+Initial score: 9/9 = 100%
+Final score: 9/9 = 100%

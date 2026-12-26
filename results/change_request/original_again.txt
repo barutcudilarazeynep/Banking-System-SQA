@@ -1,0 +1,39 @@
+== Module tests ==
+validation: 76 passed, 0 failed
+file_io: 82 passed, 0 failed
+account: 77 passed, 0 failed
+transaction: 61 passed, 0 failed
+== Random tests (fixed seeds) ==
+random: 1 passed, 0 failed
+== White-box tests ==
+whitebox: 35 passed, 0 failed
+== System tests ==
+ST-01 | Commands before login, failed logins, second login | PASS
+ST-02 | Worked example of section 4.3 | PASS
+ST-03 | Inclusive session limits shared by accounts with the same owner name | PASS
+ST-04 | Funds including the fee and the balance range | PASS
+ST-05 | Administrative commands and their rejections | PASS
+ST-06 | Standard user permissions and account status | PASS
+ST-07 | Malformed and unusual input | PASS
+ST-08 | Input ends before logout | PASS
+ST-09 | accounts.csv is missing | PASS
+ST-10 | A record cannot be read | PASS
+ST-11 | Regression: invalid UTF-8 in accounts.csv | PASS
+ST-12 | Regression: invalid UTF-8 typed, Turkish name saved and reloaded | PASS
+ST-13 | Regression: transaction count limit | PASS
+ST-14 | Next session: new account usable, deleted number free, history replaced | PASS
+ST-15 | Administrator: no session limits, fees charged, owner must match | PASS
+ST-16 | Fee uses the plan at the time of the command | PASS
+ST-17 | Input with Windows line endings (CR LF) | PASS
+ST-18 | An over-long line at each prompt cancels only that command | PASS
+ST-19 | The files cannot be saved at logout | PASS
+ST-20 | A typed line that contains a NUL byte is rejected | PASS
+ST-21 | The last input line has no line ending | PASS
+ST-22 | Input ends right after a NUL byte | PASS
+ST-23 | Very large deposits are rejected, not read as a smaller amount | PASS
+== Acceptance tests ==
+AT-01 | Standard customer: as Ahmet I can deposit, pay a bill and send money, and see it saved | PASS
+AT-02 | Administrator: open, block, change and close accounts; the new customer can bank the next day | PASS
+
+TOTAL: 357 passed, 0 failed
+ALL TESTS PASSED
