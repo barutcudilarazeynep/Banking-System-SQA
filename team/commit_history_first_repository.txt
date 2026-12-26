@@ -1,0 +1,65 @@
+Commit history of the first repository of the team (the repository was created again on 25 December 2026).
+Export the history of the new repository after the last push:  git log --stat > team/commit_history.txt
+
+7bc4da1 | 2026-12-24 19:39:05 +0300 | barutcudilarazeynep | Add validation and file I/O tests
+
+ README.md            |  36 +++++++
+ TEST_EVIDENCE.md     | 127 ++++++++++++++++++++++
+ coverage.txt         |  10 ++
+ file_io.c            | 300 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ file_io.h            |  16 +++
+ logs/M01.diff        |   4 +
+ logs/M01.log         |  63 +++++++++++
+ logs/M02.diff        |   4 +
+ logs/M02.log         | 110 +++++++++++++++++++
+ logs/M03.diff        |   2 +
+ logs/M03.log         | 113 +++++++++++++++++++
+ logs/file_io.log     |  47 ++++++++
+ logs/random.log      |   1 +
+ logs/validation.log  |  63 +++++++++++
+ mutation_results.txt |   3 +
+ run_mutants.sh       |  21 ++++
+ run_tests.sh         |  12 +++
+ test_file_io.c       | 128 ++++++++++++++++++++++
+ test_random.c        |  43 ++++++++
+ test_util.h          |  13 +++
+ test_validation.c    |  84 +++++++++++++++
+ validation.c         | 115 ++++++++++++++++++++
+ validation.h         |  15 +++
+ 23 files changed, 1330 insertions(+)
+
+875b969 | 2026-12-24 19:32:35 +0300 | Buse | Merge branch 'main' of https://github.com/barutcudilarazeynep/Banking-System-SQA
+
+27042ed | 2026-12-24 19:28:52 +0300 | Buse | Bank project
+
+ Banking-System-SQA      |   1 +
+ bank/README.txt         |   8 ++
+ bank/account_stub.c     |  10 +++
+ bank/common.h           |  55 ++++++++++++++
+ bank/test_transaction.c | 193 ++++++++++++++++++++++++++++++++++++++++++++++++
+ bank/transaction.c      | 188 ++++++++++++++++++++++++++++++++++++++++++++++
+ bank/transaction.h      |  43 +++++++++++
+ 7 files changed, 498 insertions(+)
+
+8a37ef0 | 2026-12-24 19:24:03 +0300 | berraaydinn | Delete README.md
+
+ README.md | 2 --
+ 1 file changed, 2 deletions(-)
+
+d2b0d1d | 2026-12-24 19:22:43 +0300 | berraaydinn | Merge branch 'main' of https://github.com/barutcudilarazeynep/Banking-System-SQA
+
+99d0cc9 | 2026-12-24 19:20:56 +0300 | berraaydinn | Banking System SQA Project
+
+ account.c            | 228 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ account.h            |  40 +++++++++
+ common.h             |  54 ++++++++++++
+ main.c               | 231 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ session.c            |  61 ++++++++++++++
+ session.h            |  19 +++++
+ tests/test_account.c | 140 +++++++++++++++++++++++++++++++
+ 7 files changed, 773 insertions(+)
+
+14a6ab3 | 2026-12-23 17:16:30 +0300 | barutcudilarazeynep | Initial commit
+
+ README.md | 2 ++
+ 1 file changed, 2 insertions(+)

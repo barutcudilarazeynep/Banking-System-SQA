@@ -1,0 +1,12 @@
+digraph parse_amount {
+  node [shape=box, fontname="Arial", fontsize=11]; edge [fontname="Arial", fontsize=10];
+  G [label="guard (lines 94):\ninvalid input ?", shape=diamond]; R0 [label="return 0 (line 95)"];
+  W [label="line 97: digit ?", shape=diamond]; A [label="line 98: lira = lira*10 + digit\nline 99: lira > AMOUNT_CAP_LIRA ?", shape=diamond];
+  C [label="line 100: lira = AMOUNT_CAP_LIRA"]; I [label="line 102: i++"];
+  D [label="line 104: '.' ?", shape=diamond]; E [label="line 106: no digit after '.' ?", shape=diamond]; R1 [label="return 0 (line 107)"];
+  F [label="line 109: cents = digit*10\nline 111: second digit ?", shape=diamond]; H [label="line 112: cents += digit"];
+  T [label="line 116: extra text ?", shape=diamond]; R2 [label="return 0 (line 117)"]; OK [label="lines 119-120:\n*kurus = lira*100 + cents\nreturn 1"];
+  G->R0 [label="T"]; G->W [label="F"]; W->A [label="T"]; A->C [label="T"]; A->I [label="F"]; C->I; I->W; W->D [label="F"];
+  D->E [label="T"]; D->T [label="F"]; E->R1 [label="T"]; E->F [label="F"]; F->H [label="T"]; F->T [label="F"]; H->T;
+  T->R2 [label="T"]; T->OK [label="F"];
+}

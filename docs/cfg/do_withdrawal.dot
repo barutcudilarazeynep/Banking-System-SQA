@@ -1,0 +1,12 @@
+digraph do_withdrawal {
+  node [shape=box, fontname="Arial", fontsize=11]; edge [fontname="Arial", fontsize=10];
+  B1 [label="B1: st = check_request()\nst != TX_OK ?", shape=diamond]; B2 [label="B2: return st"];
+  B3 [label="B3: st = check_initiator()\nst != TX_OK ?", shape=diamond]; B4 [label="B4: return st"];
+  B5 [label="B5: over_limit() ?", shape=diamond]; B6 [label="B6: return TX_LIMIT"];
+  B7 [label="B7: fee = calculate_fee()\namount > balance - fee ?", shape=diamond]; B8 [label="B8: return TX_INSUFFICIENT"];
+  B9 [label="B9: balance -= amount + fee\ntransaction_count++\n!is_admin ?", shape=diamond];
+  B10 [label="B10: withdrawn += amount"]; B11 [label="B11: record()\nreturn TX_OK"];
+  B1->B2 [label="T"]; B1->B3 [label="F"]; B3->B4 [label="T"]; B3->B5 [label="F"];
+  B5->B6 [label="T"]; B5->B7 [label="F"]; B7->B8 [label="T"]; B7->B9 [label="F"];
+  B9->B10 [label="T"]; B9->B11 [label="F"]; B10->B11;
+}

@@ -1,0 +1,12 @@
+digraph session_login {
+  node [shape=box, fontname="Arial", fontsize=11]; edge [fontname="Arial", fontsize=10];
+  S1 [label="B1: session->logged_in ?", shape=diamond]; R1 [label="B2: return 0"];
+  S3 [label="B3: is_admin ?", shape=diamond]; R4 [label="B4: start admin session\nreturn 1"];
+  S5 [label="B5: owner == NULL ?", shape=diamond]; R6 [label="B6: return 0"];
+  I7 [label="B7: i = 0"]; C8 [label="B8: i < account_count ?", shape=diamond];
+  N9 [label="B9: name equals owner ?", shape=diamond]; U10 [label="B10: account usable ?", shape=diamond];
+  R11 [label="B11: start session\nreturn 1"]; I12 [label="B12: i++"]; R13 [label="B13: return 0"];
+  S1->R1 [label="T"]; S1->S3 [label="F"]; S3->R4 [label="T"]; S3->S5 [label="F"];
+  S5->R6 [label="T"]; S5->I7 [label="F"]; I7->C8; C8->N9 [label="T"]; C8->R13 [label="F"];
+  N9->U10 [label="T"]; N9->I12 [label="F"]; U10->R11 [label="T"]; U10->I12 [label="F"]; I12->C8;
+}
