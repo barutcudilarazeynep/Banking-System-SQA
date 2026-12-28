@@ -37,3 +37,7 @@ M = 9 valid mutants, E = 0 equivalent mutants.
 The score did not change because the module tests already killed every mutant, so no test had to be added for a
 survivor. No mutant is equivalent: each one changes the output for at least one permitted input, shown by the
 tests above.
+
+## Windows run, 28 December 2026
+Dilara ran `bash tools/run_mutants.sh` on Windows: baseline 357 passed, 0 failed; initial and final scores 9/9.
+Screenshot: `results/mutation/windows_recheck_2026-12-28.png`.

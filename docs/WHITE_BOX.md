@@ -82,15 +82,15 @@ Reviewed by: not yet reviewed by the assigned member.
 ### Basic blocks
 | Block | Lines | Tests that visit it |
 |---|---|---|
-| B1 | 90-91 | all WB-W tests |
+| B1 | 90-91 | WB-W01..W11, WB-W13 |
 | B2 | 91 (return) | WB-W01..W03 |
-| B3 | 92-93 | WB-W04..W14 |
+| B3 | 92-93 | WB-W04..W11, WB-W13 |
 | B4 | 93 (return) | WB-W04..W08 |
-| B5 | 94 | WB-W09..W14 |
+| B5 | 94 | WB-W09..W11, WB-W13 |
 | B6 | 95 | WB-W09 |
-| B7 | 96-97 | WB-W10..W14 |
+| B7 | 96-97 | WB-W10, WB-W11, WB-W13 |
 | B8 | 97 (return) | WB-W10 |
-| B9 | 100-102 | WB-W11..W14 |
+| B9 | 100-102 | WB-W11, WB-W13 |
 | B10 | 102 (withdrawn += amount) | WB-W11 (checked by WB-W12) |
 | B11 | 103-104 | WB-W11, WB-W13 |
 
@@ -170,7 +170,7 @@ Reviewed by: not yet reviewed by the assigned member.
 | All P-Uses | l2→P, both outcomes | V30, V36 | all |
 
 ### Paths
-Seven decisions (the guard counted once), so V(G) = 8.
+Seven decisions (the compound guard counted once), so V(G) = 8 for the displayed CFG; counting its three conditions separately gives V(G) = 10.
 
 | Path | Meaning | Test |
 |---|---|---|
