@@ -1,6 +1,4 @@
 #!/bin/bash
-# Statement (line) and decision (branch) coverage with gcov, using all tests.
-# Usage: bash tools/coverage.sh      Results: results/coverage/
 cd "$(dirname "$0")/.." || exit 1
 root=$PWD
 OUT=$root/results/coverage
@@ -11,7 +9,7 @@ MODULES="account session transaction validation file_io main"
 
 for m in $MODULES; do gcc $FLAGS -c src/$m.c -o "$b/$m.o" || exit 1; done
 
-link() {   # program name, test source, modules
+link() {
     name=$1; test=$2; shift 2
     gcc $FLAGS -c "$test" -o "$b/t_$name.o" || exit 1
     objects=""; for m in "$@"; do objects="$objects $b/$m.o"; done
@@ -29,7 +27,7 @@ gcc --coverage "$b"/{main,account,session,transaction,validation,file_io}.o -o "
 bash tools/run_cases.sh "$b/bank.exe" "$b/out" tests/system/* tests/acceptance/* > "$OUT/system_tests.txt"
 
 : > "$OUT/summary.txt"
-for m in $MODULES; do                 # run from the project folder so gcov finds the sources
+for m in $MODULES; do
     gcov -b -c -o "$b/$m.o" "src/$m.c" > "$b/$m.txt" 2>/dev/null
     awk -v f="$m.c" '$0 ~ "^File .*" f "\047$" {on=1} on && /^(File|Lines|Branches|Taken)/ {print} on && /^$/ {exit}' "$b/$m.txt" >> "$OUT/summary.txt"
     mv "$m.c.gcov" "$OUT/"

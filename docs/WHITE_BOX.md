@@ -136,14 +136,14 @@ Reviewed by: not yet reviewed by the assigned member.
 ### Data flow: variables `lira` and `cents`
 | Name | Line | Statement | Kind |
 |---|---|---|---|
-| l1 | 90 | `long lira = 0;` | Def |
-| l2 | 98 | `lira = lira * 10 + digit;` | C-Use and Def |
-| P | 99 | `if (lira > AMOUNT_CAP_LIRA)` | P-Use |
-| l3 | 100 | `lira = AMOUNT_CAP_LIRA;` | Def |
-| d1 | 91 | `long cents = 0;` | Def |
-| d2 | 109 | `cents = digit * 10;` | Def |
-| d3 | 112 | `cents += digit;` | C-Use and Def |
-| U | 119 | `*kurus = lira * 100 + cents;` | C-Use of lira and cents |
+| l1 | 85 | `long lira = 0;` | Def |
+| l2 | 93 | `lira = lira * 10 + digit;` | C-Use and Def |
+| P | 94 | `if (lira > AMOUNT_CAP_LIRA)` | P-Use |
+| l3 | 95 | `lira = AMOUNT_CAP_LIRA;` | Def |
+| d1 | 86 | `long cents = 0;` | Def |
+| d2 | 104 | `cents = digit * 10;` | Def |
+| d3 | 107 | `cents += digit;` | C-Use and Def |
+| U | 114 | `*kurus = lira * 100 + cents;` | C-Use of lira and cents |
 
 | Definition-use pair | Test and input | Note |
 |---|---|---|
@@ -183,7 +183,7 @@ Seven decisions (the guard counted once), so V(G) = 8.
 | Q7 | extra text at the end | V42 `"5.123"`, V43 `"5,50"` |
 | Q8 | loop body never entered | infeasible: the guard already requires a digit |
 
-### Condition coverage: guard `text == NULL || kurus == NULL || !isdigit(text[0])` (line 94)
+### Condition coverage: guard `text == NULL || kurus == NULL || !isdigit(text[0])` (line 89)
 | Test | a | b | c | Decision |
 |---|---|---|---|---|
 | V44 | true | skipped | skipped | true |

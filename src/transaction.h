@@ -1,9 +1,8 @@
-#ifndef TRANSACTION_H          /* çift eklemeye karşı koruma */
+#ifndef TRANSACTION_H
 #define TRANSACTION_H
 
 #include "common.h"
 
-/* Bir işlemin sonucu: başarılı ya da hangi sebeple reddedildiği */
 typedef enum {
     TX_OK,
     TX_NOT_LOGGED_IN,
@@ -24,7 +23,6 @@ typedef enum {
 long calculate_fee(Plan plan);
 const char *tx_message(TxStatus status);
 
-/* admin_owner: yalnızca admin modunda kullanılır, standard modda NULL ver. */
 TxStatus do_withdrawal(Bank *bank, Session *s, const char *admin_owner,
                        const char *id, long amount);
 TxStatus do_deposit(Bank *bank, Session *s, const char *admin_owner,

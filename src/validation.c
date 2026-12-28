@@ -23,10 +23,6 @@ int is_valid_account_id(const char *text)
 }
 
 
-/*
- * Number of characters in a UTF-8 text, or -1 if the bytes are not valid UTF-8.
- * The second byte has a smaller range after E0, ED, F0 and F4.
- */
 static int utf8_length(const char *text)
 {
     const unsigned char *p = (const unsigned char *)text;
@@ -66,7 +62,6 @@ static int utf8_length(const char *text)
 }
 
 
-/* GR-01: 1-20 characters, not only spaces, no comma, quote or line break */
 int is_valid_name(const char *text)
 {
     int length;

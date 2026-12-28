@@ -132,14 +132,12 @@ int main(void)
     CHECK("F63", save_files(&bank, ".", "t_trx.csv"), FILE_WRITE_ERROR);  
     CHECK("F62", same("t_acc.csv", H "00001,Ahmet,A,1149.85,SP,3\n00002,Mehmet,A,400.00,NP,1\n"), 1);
 
-    /* Regression: UTF-8 names in accounts.csv */
     CHECK("F70", load(H "00001,Ay\x9F" "e,A,1.00,SP,0\n"), FILE_BAD_RECORD);
     CHECK("F71", line, 2);
     CHECK("F72", load(H "00001,Ay\xC5\x9F" "e,A,1.00,SP,0\n"), FILE_OK);
     CHECK("F73", save_files(&bank, "t_acc.csv", "t_trx.csv"), FILE_OK);
     CHECK("F74", same("t_acc.csv", H "00001,Ay\xC5\x9F" "e,A,1.00,SP,0\n"), 1);
 
-    /* Regression: the largest transaction count can be saved and read again */
     CHECK("F80", load(H "00001,Ali,A,1.00,SP,999999999\n"), FILE_OK);
     CHECK("F81", save_files(&bank, "t_acc.csv", "t_trx.csv"), FILE_OK);
     CHECK("F82", load_accounts(&bank, "t_acc.csv", &line), FILE_OK);
@@ -147,7 +145,6 @@ int main(void)
     CHECK("F84", load(H "00001,Ali,A,1.00,SP,99999999999999999999\n"), FILE_BAD_RECORD);
     CHECK("F85", load(H "00001,Ali,A,1.00,SP,12a\n"), FILE_BAD_RECORD);
 
-    /* Fault injection: a folder blocks each temporary and backup file */
     load(H "00001,Ali,A,1.00,SP,0\n");
     save_files(&bank, "t_acc.csv", "t_trx.csv");
     bank.accounts[0].balance = 999;
@@ -165,7 +162,6 @@ int main(void)
     remove_dir("t_trx.csv.bak");
     CHECK("F94", same("t_acc.csv", H "00001,Ali,A,1.00,SP,0\n"), 1);
 
-    /* The largest possible file: every ID from 00001 to 99999 */
     {
         FILE *f = fopen("t_acc.csv", "wb");
         fprintf(f, "%s", H);
@@ -174,7 +170,6 @@ int main(void)
         CHECK("F112", load_accounts(&bank, "t_acc.csv", &line), FILE_OK);
     }
 
-    /* Missing arguments and impossible states */
     CHECK("F95", load_accounts(NULL, "t_acc.csv", &line), FILE_OPEN_ERROR);
     CHECK("F96", load_accounts(&bank, NULL, &line), FILE_OPEN_ERROR);
     CHECK("F97", load_accounts(&bank, "t_acc.csv", NULL), FILE_OPEN_ERROR);
@@ -207,7 +202,6 @@ int main(void)
     CHECK("F110", save_files(&bank, longpath, "t_trx.csv"), FILE_WRITE_ERROR);
     CHECK("F111", save_files(&bank, "t_acc.csv", longpath), FILE_WRITE_ERROR);
 
-    /* First save: neither file exists yet */
     remove("t_new_a.csv");
     remove("t_new_h.csv");
     load(H "00001,Ali,A,1.00,SP,0\n");

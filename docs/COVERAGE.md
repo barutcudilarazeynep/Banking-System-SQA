@@ -22,23 +22,23 @@ every outcome of every atomic condition and every switch case, which is stricter
 
 | File | Lines | Code | Reason |
 |---|---|---|---|
-| file_io.c | 134 | more records than MAX_ACCOUNTS | **Infeasible:** only 99999 different IDs exist and duplicates are rejected earlier. |
-| file_io.c | 277-279 | remove temporary files after a failed write | Feasible only if writing fails (for example a full disk). Not tested. |
-| file_io.c | 290-292, 295-298 | restore old files after a failed rename | Needs the file system to fail between two steps. Not tested. |
-| main.c | 83 | console text could not be converted to UTF-8 | Windows console only; typed input cannot be simulated by the automated tests. Not tested. |
+| file_io.c | 133 | more records than MAX_ACCOUNTS | **Infeasible:** only 99999 different IDs exist and duplicates are rejected earlier. |
+| file_io.c | 276-278 | remove temporary files after a failed write | Feasible only if writing fails (for example a full disk). Not tested. |
+| file_io.c | 289-291, 294-297 | restore old files after a failed rename | Needs the file system to fail between two steps. Not tested. |
+| main.c | 75 | console text could not be converted to UTF-8 | Windows console only; typed input cannot be simulated by the automated tests. Not tested. |
 
 ## Branch outcomes not taken
 
 | File and line | Condition | Reason |
 |---|---|---|
-| file_io.c 133 | account list full | infeasible (see above) |
-| file_io.c 202 | `fclose` or `ferror` reports failure | needs a write error; not tested |
-| file_io.c 210 | NULL argument of the internal function make_name | infeasible: all callers pass valid pointers (defensive code) |
-| file_io.c 212 | snprintf returns a negative number | infeasible in practice (defensive code) |
-| file_io.c 230, 276, 289, 294 | failure handling after a failed write or rename | not tested (see above) |
-| file_io.c 249 | history path too long for ".tmp" | executed by F111; the compiler merges this jump with another one, so gcov still shows 0 |
-| file_io.c 250 | accounts path too long for ".bak" | infeasible: ".bak" and ".tmp" have the same length, so line 248 fails first |
-| main.c 82 | UTF-8 conversion failed | Windows console only (see above) |
+| file_io.c 132 | account list full | infeasible (see above) |
+| file_io.c 201 | `fclose` or `ferror` reports failure | needs a write error; not tested |
+| file_io.c 209 | NULL argument of the internal function make_name | infeasible: all callers pass valid pointers (defensive code) |
+| file_io.c 211 | snprintf returns a negative number | infeasible in practice (defensive code) |
+| file_io.c 229, 275, 288, 293 | failure handling after a failed write or rename | not tested (see above) |
+| file_io.c 248 | history path too long for ".tmp" | executed by F111; the compiler merges this jump with another one, so gcov still shows 0 |
+| file_io.c 249 | accounts path too long for ".bak" | infeasible: ".bak" and ".tmp" have the same length, so line 247 fails first |
+| main.c 74 | UTF-8 conversion failed | Windows console only (see above) |
 
 ## Other white box measures
 Basic block, condition, loop, path and data flow analyses with their tests are in [WHITE_BOX.md](WHITE_BOX.md).

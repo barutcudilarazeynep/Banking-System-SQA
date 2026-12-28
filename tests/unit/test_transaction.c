@@ -3,7 +3,7 @@
 #include "transaction.h"
 #include "test_util.h"
 
-static Bank bank, before;        /* before: "hiçbir şey değişmedi mi" kontrolü */
+static Bank bank, before;
 static Session s, s_before;
 
 static void add(const char *id, const char *owner, long bal, Plan plan)
@@ -15,7 +15,6 @@ static void add(const char *id, const char *owner, long bal, Plan plan)
     a->plan = plan;
 }
 
-/* Her test temiz veriyle başlar */
 static void reset(void)
 {
     memset(&bank, 0, sizeof bank);
@@ -35,7 +34,6 @@ static int unchanged(void)
     return memcmp(&bank, &before, sizeof bank) == 0 &&
            memcmp(&s, &s_before, sizeof s) == 0;
 }
-/* Rejected: correct status AND nothing changed */
 #define REJECT(id, call, code) do { snapshot(); TxStatus r_ = (call);          \
     int same_ = unchanged(), ok_ = r_ == (code) && same_;                       \
     ok_ ? passed++ : failed++;                                                  \
@@ -49,7 +47,6 @@ static int unchanged(void)
 #define P(id, c, amt) do_paybill(&bank, &s, NULL, id, c, amt)
 #define BAL(i) bank.accounts[i].balance
 
-/* Sabit seed'li basit rastgele sayı üreteci: her bilgisayarda aynı dizi */
 static unsigned long seed = 12345;
 static long rnd(long n)
 {
@@ -59,11 +56,9 @@ static long rnd(long n)
 
 int main(void)
 {
-    /* Ücretler */
     CHECK("TC-F01 SP fee", calculate_fee(PLAN_SP), 5);
     CHECK("TC-F02 NP fee", calculate_fee(PLAN_NP), 10);
 
-    /* PDF 4.3 örneği */
     reset();
     CHECK("TC-E01 withdraw 200", W("00001", 20000), TX_OK);
     REJECT("TC-E02 withdraw 300.01", W("00001", 30001), TX_LIMIT);
@@ -73,7 +68,6 @@ int main(void)
           bank.accounts[0].transaction_count == 3 &&
           bank.accounts[1].transaction_count == 1 && bank.history_count == 3, 1);
 
-    /* Withdrawal */
     reset(); CHECK("TC-W01 exact limit", W("00001", 50000), TX_OK);
     REJECT("TC-W02 limit+1 cumulative", W("00001", 1), TX_LIMIT);
     REJECT("TC-W03 limit shared by accounts", W("00004", 1), TX_LIMIT);
@@ -90,7 +84,6 @@ int main(void)
     reset(); s.logged_in = 0;
     REJECT("TC-W11 not logged in", W("00001", 1), TX_NOT_LOGGED_IN);
 
-    /* Deposit */
     reset(); CHECK("TC-D01 deposit", D("00001", 10000) == TX_OK && BAL(0) == 159995, 1);
     reset(); BAL(0) = MAX_BALANCE - 95;
     CHECK("TC-D02 reach max", D("00001", 100) == TX_OK && BAL(0) == MAX_BALANCE, 1);
@@ -99,7 +92,6 @@ int main(void)
     REJECT("TC-D04 fee makes negative", D("00001", 4), TX_INSUFFICIENT);
     CHECK("TC-D05 amount equals fee", D("00001", 5) == TX_OK && BAL(0) == 0, 1);
 
-    /* Transfer */
     reset(); CHECK("TC-T01 exact limit", T("00004", "00002", 100000) == TX_OK &&
           BAL(3) == 399990 && BAL(1) == 130000, 1);
     REJECT("TC-T02 above limit", T("00001", "00002", 1), TX_LIMIT);
@@ -114,7 +106,6 @@ int main(void)
     reset(); BAL(0) = 100;
     REJECT("TC-T08 insufficient", T("00001", "00002", 96), TX_INSUFFICIENT);
 
-    /* Paybill */
     reset(); CHECK("TC-P01 exact limit", P("00004", "EC", 200000), TX_OK);
     REJECT("TC-P02 above limit", P("00004", "EC", 1), TX_LIMIT);
     CHECK("TC-P03 other company", P("00004", "CQ", 1), TX_OK);
@@ -124,14 +115,12 @@ int main(void)
     reset(); BAL(0) = 100;
     REJECT("TC-P07 insufficient", P("00001", "EC", 96), TX_INSUFFICIENT);
 
-    /* Admin */
     reset(); s.is_admin = 1; s.owner[0] = '\0';
     CHECK("TC-A01 admin exempt", do_withdrawal(&bank, &s, "Ahmet", "00004", 60000)
           == TX_OK && BAL(3) == 439990 && s.withdrawn == 0, 1);
     REJECT("TC-A02 admin wrong name",
            do_withdrawal(&bank, &s, "ahmet", "00004", 1), TX_NOT_OWNER);
 
-    /* Geçmiş kaydı, dolu geçmiş ve mesajlar */
     reset();
     CHECK("TC-H01 history fields", T("00001", "00002", 100) == TX_OK &&
           bank.history[0].command == CMD_TRANSFER &&
@@ -146,7 +135,6 @@ int main(void)
     CHECK("TC-M01 every status has message", msg_ok, 1);
     CHECK("TC-M02 unknown status", strcmp(tx_message((TxStatus)99), "Error: unknown status."), 0);
 
-    /* Eksik karar dalları */
     reset(); s.is_admin = 1;
     REJECT("TC-A03 admin no name", W("00001", 1), TX_NOT_OWNER);
     CHECK("TC-A04 admin transfer", do_transfer(&bank, &s, "Ahmet", "00004",
@@ -158,7 +146,6 @@ int main(void)
     REJECT("TC-T09 transfer zero", T("00001", "00002", 0), TX_BAD_AMOUNT);
     REJECT("TC-P08 paybill zero", P("00001", "EC", 0), TX_BAD_AMOUNT);
 
-    /* Rastgele test: her adımda değişmez kurallar kontrol edilir */
     reset();
     int bad = 0;
     const char *ids[] = { "00001", "00002", "00003", "00004", "99999" };
@@ -180,16 +167,14 @@ int main(void)
         }
         if (r != TX_OK && !unchanged()) bad++;
         if (r == TX_OK && op == 2 && total_before - total != 5 &&
-            total_before - total != 10) bad++;   /* transferde sadece ücret azalır */
+            total_before - total != 10) bad++;
         if (s.withdrawn > LIMIT_WITHDRAWAL || s.transferred > LIMIT_TRANSFER) bad++;
     }
     CHECK("TC-R01 1000 random ops, seed 12345", bad, 0);
 
-    /* A standard user has no session limit for deposits (GR-04) */
     reset();
     CHECK("TC-D07 large deposit", D("00001", 5000000) == TX_OK && BAL(0) == 5149995, 1);
 
-    /* Error priority: the request breaks two rules, the first check wins (GR-06) */
     reset(); s.logged_in = 0;
     REJECT("TC-PR01 login before amount", W("00001", 0), TX_NOT_LOGGED_IN);
     reset();
@@ -200,7 +185,6 @@ int main(void)
     reset(); BAL(0) = 100;
     REJECT("TC-PR05 limit before funds", W("00001", 50001), TX_LIMIT);
 
-    /* Regression: transaction count limit */
     reset(); bank.accounts[0].transaction_count = MAX_TX_COUNT;
     REJECT("TC-RG01 withdrawal at count limit", W("00001", 100), TX_COUNT_MAX);
     REJECT("TC-RG02 deposit at count limit", D("00001", 100), TX_COUNT_MAX);

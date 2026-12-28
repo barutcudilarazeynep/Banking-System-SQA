@@ -14,7 +14,6 @@ Account *find_account(Bank *bank, const char *id)
     return NULL;
 }
 
-/* A deleted number cannot be used again in this session (FR-07) */
 static int was_deleted(const Bank *bank, const char *id)
 {
     for (int i = 0; i < bank->history_count; i++)
@@ -27,7 +26,6 @@ static int was_deleted(const Bank *bank, const char *id)
     return 0;
 }
 
-/* Caller must check that the history is not full */
 static void add_record(Bank *bank, CommandType command, const char *id,
                        const char *owner, long amount)
 {
@@ -76,7 +74,6 @@ Result create_account(Bank *bank, const Session *session,
     return RESULT_OK;
 }
 
-/* Common checks for delete, disable and changeplan */
 static Result check_admin_account(Bank *bank, const Session *session,
                                   const char *id, const char *owner,
                                   Account **found)
@@ -114,7 +111,6 @@ Result delete_account(Bank *bank, const Session *session,
 
     add_record(bank, CMD_DELETE, id, "", 0);
 
-    /* Remove from the list; earlier Account pointers become invalid */
     index = (int)(account - bank->accounts);
     memmove(account, account + 1,
             (size_t)(bank->account_count - index - 1) * sizeof(Account));

@@ -1,12 +1,10 @@
 #!/bin/bash
-# Runs console test cases. Usage: bash tools/run_cases.sh PROGRAM OUTPUT_DIR CASE_DIR...
-# Every case starts in an empty folder with its own accounts.csv.
 program=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
 mkdir -p "$2"; out=$(cd "$2" && pwd)
 shift 2
 failed=0
 
-same() {   # compare two files, ignoring Windows line endings
+same() {
     cmp -s <(tr -d '\r' < "$1") <(tr -d '\r' < "$2")
 }
 
@@ -16,7 +14,7 @@ for case_dir in "$@"; do
     work=$(mktemp -d)
     result="$out/$id"; rm -rf "$result"; mkdir -p "$result"
     [ -f "$case_dir/accounts.csv" ] && cp "$case_dir/accounts.csv" "$work/"
-    if [ -f "$case_dir/blocked_folders.txt" ]; then    # makes saving fail
+    if [ -f "$case_dir/blocked_folders.txt" ]; then
         for folder in $(tr -d '\r' < "$case_dir/blocked_folders.txt"); do mkdir "$work/$folder"; done
     fi
     problems=""

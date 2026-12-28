@@ -54,7 +54,6 @@ static int split(char *line, char *field[])
 }
 
 
-/* Digits only, 0 to MAX_TX_COUNT; checked before multiplying, so no overflow */
 static int parse_count(const char *text, int *count)
 {
     int value = 0;

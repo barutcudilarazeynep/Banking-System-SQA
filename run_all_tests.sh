@@ -1,7 +1,4 @@
 #!/bin/bash
-# Runs every test with one command:   bash run_all_tests.sh
-#   --unit-only   only the module tests and the random tests
-# Logs are written to results/logs/. Exit code is 0 only if everything passes.
 cd "$(dirname "$0")" || exit 1
 CC=${CC:-gcc}
 FLAGS="-std=gnu11 -Wall -Wextra -Isrc -Itests/unit"
@@ -10,12 +7,12 @@ mkdir -p $LOGS
 build=$(mktemp -d)
 status=0
 
-unit() {   # name, source files
+unit() {
     name=$1; shift
     if ! $CC $FLAGS "$@" -o "$build/$name.exe"; then
         echo "$name: BUILD FAILED"; status=1; return
     fi
-    work=$(mktemp -d)                      # every test program starts in an empty folder
+    work=$(mktemp -d)
     (cd "$work" && $RUN "$build/$name.exe") > "$LOGS/$name.log" 2>&1 || status=1
     rm -rf "$work"
     pass=$(grep -c '| PASS' "$LOGS/$name.log"); fail=$(grep -c '| FAIL' "$LOGS/$name.log")

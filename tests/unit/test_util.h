@@ -1,4 +1,3 @@
-/* One output line per check: ID | input | expected | actual | verdict */
 #include <stdio.h>
 static int passed = 0, failed = 0;
 

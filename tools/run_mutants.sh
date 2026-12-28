@@ -1,8 +1,4 @@
 #!/bin/bash
-# Mutation testing:   bash tools/run_mutants.sh
-# Each mutant is one changed line in a fresh copy of the same original program.
-#   initial score: module and random tests only
-#   final score:   the whole test suite
 cd "$(dirname "$0")/.." || exit 1
 OUT=results/mutation
 rm -rf $OUT; mkdir -p $OUT
@@ -17,7 +13,7 @@ rm -rf "$base"
 
 echo "ID | type | assigned to | file | change | initial | final | tests that kill it" | tee $OUT/results.txt
 
-mutant() {   # id, type, author, file, sed expression, description
+mutant() {
     d=$(copy)
     sed -i "$5" "$d/$4"
     diff "$4" "$d/$4" > "$OUT/$1.diff"
@@ -35,7 +31,7 @@ mutant() {   # id, type, author, file, sed expression, description
     rm -rf "$d"
 }
 
-mutant M01 value     Dilara src/common.h      's/#define MAX_NAME_CHARS 20 /#define MAX_NAME_CHARS 21 /'   "name limit 20 -> 21"
+mutant M01 value     Dilara src/common.h      's/\(#define MAX_NAME_CHARS\) 20\b/\1 21/'   "name limit 20 -> 21"
 mutant M02 decision  Dilara src/file_io.c     's/a->balance > MAX_BALANCE) return 0/a->balance >= MAX_BALANCE) return 0/' "loaded balance > max -> >="
 mutant M03 statement Dilara src/file_io.c     '/^ *qsort(bank->accounts/d'                                  "accounts not sorted before saving"
 mutant M04 value     Berra  src/account.c     's/account->transaction_count = 1;/account->transaction_count = 0;/' "new account count 1 -> 0"

@@ -37,7 +37,6 @@ int main(void)
     CHECK("V22", is_valid_name(overflow), 0);
     CHECK("V23", is_valid_name("Al"), 1);                            
 
-    /* Regression: broken UTF-8 must be rejected, Turkish letters accepted */
     CHECK("V24", is_valid_name("\x80"), 0);
     CHECK("V25", is_valid_name("Ali\xC5"), 0);
     CHECK("V26", is_valid_name("Ay\x9F" "e"), 0);
@@ -59,7 +58,6 @@ int main(void)
     CHECK("V34", amt("99999.99"), 9999999);
     CHECK("V35", amt("100000.00"), 10000000);        
     CHECK("V36", amt("999999999999999999999"), 100000000);
-    /* Regression: an amount just above the maximum balance must not shrink */
     CHECK("V96", amt("100001.00"), 10000100);
     CHECK("V97", amt("500000"), 50000000);
     CHECK("V37", amt(""), -1);

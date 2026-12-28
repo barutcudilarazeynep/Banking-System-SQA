@@ -19,15 +19,15 @@ diff -r tests/system/ST-03/input.txt changed/tests/system/ST-03/input.txt
 ---
 > 450
 diff -r tests/unit/test_transaction.c changed/tests/unit/test_transaction.c
-69c69
+64c64
 <     REJECT("TC-E02 withdraw 300.01", W("00001", 30001), TX_LIMIT);
 ---
 >     REJECT("TC-E02 withdraw 550.01", W("00001", 55001), TX_LIMIT);
-77c77
+71c71
 <     reset(); CHECK("TC-W01 exact limit", W("00001", 50000), TX_OK);
 ---
 >     reset(); CHECK("TC-W01 exact limit", W("00001", 75000), TX_OK);
-80,82c80,82
+74,76c74,76
 <     reset(); BAL(0) = 50005; CHECK("TC-W04 balance to zero", W("00001", 50000) == TX_OK && BAL(0) == 0, 1);
 <     reset(); BAL(0) = 50004;
 <     REJECT("TC-W05 one kurus short", W("00001", 50000), TX_INSUFFICIENT);
@@ -35,7 +35,7 @@ diff -r tests/unit/test_transaction.c changed/tests/unit/test_transaction.c
 >     reset(); BAL(0) = 75005; CHECK("TC-W04 balance to zero", W("00001", 75000) == TX_OK && BAL(0) == 0, 1);
 >     reset(); BAL(0) = 75004;
 >     REJECT("TC-W05 one kurus short", W("00001", 75000), TX_INSUFFICIENT);
-201c201
+186c186
 <     REJECT("TC-PR05 limit before funds", W("00001", 50001), TX_LIMIT);
 ---
 >     REJECT("TC-PR05 limit before funds", W("00001", 75001), TX_LIMIT);

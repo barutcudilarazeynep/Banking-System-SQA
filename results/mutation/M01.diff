@@ -1,4 +1,4 @@
-7c7
-< #define MAX_NAME_CHARS 20         /* GR-01: characters in an owner name */
+5c5
+< #define MAX_NAME_CHARS 20
 ---
-> #define MAX_NAME_CHARS 21         /* GR-01: characters in an owner name */
+> #define MAX_NAME_CHARS 21

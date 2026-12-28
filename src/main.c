@@ -14,21 +14,15 @@
 #define ACCOUNTS_FILE "accounts.csv"
 #define HISTORY_FILE "transactions.csv"
 
-/* Bank is too large for the stack */
 static Bank bank;
 static Session session;
 
-/* End of input before logout: nothing is saved */
 static void end_incomplete(void)
 {
     printf("\nSession incomplete. Changes discarded.\n");
     exit(0);
 }
 
-/*
- * The Windows console sends letters such as Turkish ones in its own code page,
- * but the CSV files are UTF-8. Returns 0 if the converted line does not fit.
- */
 static int to_utf8(char text[], int size)
 {
 #ifdef _WIN32
@@ -36,7 +30,6 @@ static int to_utf8(char text[], int size)
     wchar_t wide[256];
     char utf8[768];
 
-    /* Input from a file or pipe is already UTF-8 */
     if (text[0] == '\0' || !GetConsoleMode(GetStdHandle(STD_INPUT_HANDLE), &mode))
         return 1;
 
@@ -53,7 +46,6 @@ static int to_utf8(char text[], int size)
     return 1;
 }
 
-/* Read one line. Returns 0 if the line is rejected. */
 static int read_line(const char *prompt, char text[], int size)
 {
     int c;
@@ -129,7 +121,6 @@ static void handle_login(void)
     if (!is_admin && !read_line("Owner: ", owner, sizeof(owner)))
         return;
 
-    /* FS-01: stop without changing the files if loading fails */
     if (load_accounts(&bank, ACCOUNTS_FILE, &error_line) != FILE_OK)
     {
         printf("Cannot load %s (line %d). Program stopped.\n",

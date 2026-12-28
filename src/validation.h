@@ -2,7 +2,6 @@
 #define VALIDATION_H
 #include "common.h"
 
-/* All format checks of the program are here */
 int is_valid_account_id(const char *text);
 int is_valid_name(const char *text);
 int parse_amount(const char *text, long *kurus);   

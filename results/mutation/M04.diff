@@ -1,4 +1,4 @@
-71c71
+69c69
 <     account->transaction_count = 1;
 ---
 >     account->transaction_count = 0;

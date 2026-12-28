@@ -1,7 +1,7 @@
 == Module tests ==
 validation: 76 passed, 0 failed
-src/file_io.c:150:12: warning: 'by_id' defined but not used [-Wunused-function]
-  150 | static int by_id(const void *a, const void *b)
+src/file_io.c:149:12: warning: 'by_id' defined but not used [-Wunused-function]
+  149 | static int by_id(const void *a, const void *b)
       |            ^~~~~
 file_io: 78 passed, 4 failed
 F41 | same("t_acc.csv", H "00001,Ahmet,A,1149.85,SP,3\n00002,Mehmet,A,400.00,NP,1\n00003,Ayse,D,50.00,SP,0\n") | expected=1 (1) | actual=0 | FAIL
@@ -14,8 +14,8 @@ transaction: 61 passed, 0 failed
 random: 1 passed, 0 failed
 == White-box tests ==
 whitebox: 35 passed, 0 failed
-src/file_io.c:150:12: warning: 'by_id' defined but not used [-Wunused-function]
-  150 | static int by_id(const void *a, const void *b)
+src/file_io.c:149:12: warning: 'by_id' defined but not used [-Wunused-function]
+  149 | static int by_id(const void *a, const void *b)
       |            ^~~~~
 == System tests ==
 ST-01 | Commands before login, failed logins, second login | PASS
