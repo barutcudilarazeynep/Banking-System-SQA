@@ -12,7 +12,7 @@ Test records: [TEST_CASES.md](TEST_CASES.md). Coverage figures: [COVERAGE.md](CO
 
 ## 1. session_login — assigned to Berra
 
-Reviewed by: ______________  Date: ______________
+Reviewed by: not yet reviewed by the assigned member.
 
 ![CFG of session_login](cfg/session_login.png)
 
@@ -75,7 +75,7 @@ Inside `is_usable_account`: `status == STATUS_ACTIVE && !created_this_session` (
 
 ## 2. do_withdrawal — assigned to Buse
 
-Reviewed by: ______________  Date: ______________
+Reviewed by: not yet reviewed by the assigned member.
 
 ![CFG of do_withdrawal](cfg/do_withdrawal.png)
 
@@ -129,7 +129,7 @@ The loop of `find_account`, used by this function, is exercised 0, 1, 2 and 3 ti
 
 ## 3. parse_amount — assigned to Dilara
 
-Reviewed by: ______________  Date: ______________
+Reviewed by: not yet reviewed by the assigned member.
 
 ![CFG of parse_amount](cfg/parse_amount.png)
 

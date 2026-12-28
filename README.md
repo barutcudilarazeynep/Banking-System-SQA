@@ -2,6 +2,12 @@
 
 A command line banking simulator in C. One run is one session. Data is kept in two UTF-8 CSV files.
 
+## Requirements
+- gcc with `-std=gnu11` (MinGW on Windows)
+- bash (Git Bash on Windows) for the test and tool scripts
+- gcov, only for `tools/coverage.sh`
+- no external libraries and no database
+
 ## Build and run (Git Bash on Windows, or Linux)
 ```bash
 gcc -std=gnu11 -Wall -Wextra -Isrc src/*.c -o bank.exe

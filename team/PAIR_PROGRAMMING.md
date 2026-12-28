@@ -1,9 +1,3 @@
 # Pair Programming Log
 
-Write only sessions that really took place.
-
-| Date | Driver | Navigator | Duration | File / topic | What was changed or learned |
-|---|---|---|---|---|---|
-| | | | | | |
-| | | | | | |
-| | | | | | |
+No pair programming session has been recorded as of 28.12.2026.
