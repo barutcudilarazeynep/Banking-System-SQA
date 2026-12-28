@@ -1,6 +1,99 @@
-commit 49bc5da | 2026-12-26 23:17:20 +0300 | barutcudilarazeynep | Update README.md
-commit d28246d | 2026-12-26 23:10:49 +0300 | Buse | Merge branch 'main' of https://github.com/barutcudilarazeynep/Banking-System-SQA
-commit 5142f3a | 2026-12-26 23:10:41 +0300 | Buse | Add transaction tests, documents and team records
+commit b8cf2705407471e34410a2a9c7b4cb9f2b88d5d1 (HEAD -> main, origin/main, origin/HEAD)
+Author: barutcudilarazeynep <barutcudilarazeynep@gmail.com>
+Date:   2026-12-28 20:39:56 +0300
+
+    Update report with Windows test results
+
+ docs/FINAL_REPORT.docx                          | Bin 363708 -> 362589 bytes
+ docs/MUTATION.md                                |   4 ++++
+ docs/WHITE_BOX.md                               |  12 ++++++------
+ results/mutation/windows_recheck_2026-12-28.png | Bin 0 -> 56666 bytes
+ results/mutation/windows_score_2026-12-28.webp  | Bin 0 -> 6516 bytes
+ 5 files changed, 10 insertions(+), 6 deletions(-)
+
+commit 4a353dbf3cafa3025b57b5a216dd04a01dcab4bd
+Author: berraaydinn <aydinnberraa7@gmail.com>
+Date:   2026-12-28 19:28:39 +0300
+
+    Remove code comments
+
+ docs/COVERAGE.md                        |  24 +-
+ docs/FINAL_REPORT.docx                  | Bin 362373 -> 363708 bytes
+ docs/WHITE_BOX.md                       |  18 +-
+ docs/cfg/parse_amount.dot               |  12 +-
+ docs/cfg/parse_amount.png               | Bin 107665 -> 109075 bytes
+ results/change_request/code_change.diff |   6 +-
+ results/change_request/test_change.diff |   8 +-
+ results/coverage/account.c.gcov         | 296 ++++++++--------
+ results/coverage/file_io.c.gcov         | 493 +++++++++++++-------------
+ results/coverage/main.c.gcov            | 591 ++++++++++++++++----------------
+ results/coverage/session.c.gcov         |   4 +-
+ results/coverage/transaction.c.gcov     |   4 +-
+ results/coverage/validation.c.gcov      | 253 +++++++-------
+ results/mutation/M01.diff               |   6 +-
+ results/mutation/M02.diff               |   2 +-
+ results/mutation/M03.diff               |   2 +-
+ results/mutation/M03.log                |   8 +-
+ results/mutation/M04.diff               |   2 +-
+ results/mutation/M05.diff               |   2 +-
+ results/mutation/M06.diff               |   2 +-
+ run_all_tests.sh                        |   7 +-
+ src/account.c                           |   4 -
+ src/common.h                            |  27 +-
+ src/file_io.c                           |   1 -
+ src/main.c                              |   9 -
+ src/session.h                           |   4 -
+ src/transaction.h                       |   4 +-
+ src/validation.c                        |   5 -
+ src/validation.h                        |   1 -
+ tests/unit/test_account.c               |  20 +-
+ tests/unit/test_file_io.c               |   6 -
+ tests/unit/test_random.c                |   1 -
+ tests/unit/test_transaction.c           |  20 +-
+ tests/unit/test_util.h                  |   1 -
+ tests/unit/test_validation.c            |   2 -
+ tests/unit/test_whitebox.c              |  16 +-
+ tools/change_request.sh                 |  11 +-
+ tools/coverage.sh                       |   6 +-
+ tools/run_cases.sh                      |   6 +-
+ tools/run_mutants.sh                    |   8 +-
+ 40 files changed, 888 insertions(+), 1004 deletions(-)
+
+commit 948f445fb705af95b329c546bcdf5aa11c70d9b4
+Author: berraaydinn <aydinnberraa7@gmail.com>
+Date:   2026-12-28 19:12:59 +0300
+
+    Complete report and team records
+
+ README.md                |   6 +
+ docs/FINAL_REPORT.docx   | Bin 349829 -> 362373 bytes
+ docs/WHITE_BOX.md        |   6 +-
+ team/CODE_REVIEW.md      |   9 +-
+ team/CONTRIBUTIONS.md    |  11 +-
+ team/PAIR_PROGRAMMING.md |   8 +-
+ team/TASK_BOARD.md       |  39 +++---
+ team/commit_history.txt  | 346 +++++++++++++++++++++++++++++++++++++++++++++++
+ team/task_board.png      | Bin 0 -> 87298 bytes
+ 9 files changed, 382 insertions(+), 43 deletions(-)
+
+commit 49bc5da58d2bc3c25c4aa06b6e613435eb69d0c8
+Author: barutcudilarazeynep <barutcudilarazeynep@gmail.com>
+Date:   2026-12-26 23:17:20 +0300
+
+    Update README.md
+
+commit d28246d748caceada7f5ef2baa5418de1169caae
+Merge: 5142f3a 5a08db4
+Author: Buse <utanganelifbuse@gmail.com>
+Date:   2026-12-26 23:10:49 +0300
+
+    Merge branch 'main' of https://github.com/barutcudilarazeynep/Banking-System-SQA
+
+commit 5142f3a4958374eb75ea9f094fa41e364983166e
+Author: Buse <utanganelifbuse@gmail.com>
+Date:   2026-12-26 23:10:41 +0300
+
+    Add transaction tests, documents and team records
 
  docs/CHANGE_REQUEST.md                   |   25 +
  docs/COVERAGE.md                         |   44 ++
@@ -24,8 +117,19 @@ commit 5142f3a | 2026-12-26 23:10:41 +0300 | Buse | Add transaction tests, docum
  team/commit_history_first_repository.txt |   65 ++
  tests/unit/test_transaction.c            |  213 ++++++
  21 files changed, 2029 insertions(+)
-commit 5a08db4 | 2026-12-26 23:10:38 +0300 | barutcudilarazeynep | Merge branch 'main' of https://github.com/barutcudilarazeynep/Banking-System-SQA
-commit a3ceed0 | 2026-12-26 23:10:28 +0300 | barutcudilarazeynep | Add validation, file and random tests with results
+
+commit 5a08db45400f7a4e9e3e6cbb88d2630e15de4095
+Merge: a3ceed0 603a2d1
+Author: barutcudilarazeynep <barutcudilarazeynep@gmail.com>
+Date:   2026-12-26 23:10:38 +0300
+
+    Merge branch 'main' of https://github.com/barutcudilarazeynep/Banking-System-SQA
+
+commit a3ceed02f6e07ca4453da940c782b350e7251610
+Author: barutcudilarazeynep <barutcudilarazeynep@gmail.com>
+Date:   2026-12-26 23:10:28 +0300
+
+    Add validation, file and random tests with results
 
  results/acceptance/AT-01/accounts.csv         |   4 +
  results/acceptance/AT-01/console.txt          |  11 +
@@ -147,7 +251,12 @@ commit a3ceed0 | 2026-12-26 23:10:28 +0300 | barutcudilarazeynep | Add validatio
  tests/unit/test_util.h                        |  14 +
  tests/unit/test_validation.c                  | 102 +++++
  119 files changed, 3868 insertions(+)
-commit 603a2d1 | 2026-12-26 23:07:09 +0300 | berraaydinn | Add account, white box, system and acceptance tests
+
+commit 603a2d12d7da68f6001b731a87e7def00f621cec
+Author: berraaydinn <aydinnberraa7@gmail.com>
+Date:   2026-12-26 23:07:09 +0300
+
+    Add account, white box, system and acceptance tests
 
  README.md                                        | 117 +++++++++++++++-
  run_all_tests.sh                                 |  60 +++++++++
@@ -314,20 +423,41 @@ commit 603a2d1 | 2026-12-26 23:07:09 +0300 | berraaydinn | Add account, white bo
  tools/run_cases.sh                               |  52 ++++++++
  tools/run_mutants.sh                             |  50 +++++++
  164 files changed, 1882 insertions(+), 2 deletions(-)
-commit 77db275 | 2026-12-25 19:45:49 +0300 | barutcudilarazeynep | Add input validation and file handling modules
+
+commit 77db2751978e08371d39fdc277f6d51cb23af5be
+Author: barutcudilarazeynep <barutcudilarazeynep@gmail.com>
+Date:   2026-12-25 19:45:49 +0300
+
+    Add input validation and file handling modules
 
  src/file_io.c    | 309 +++++++++++++++++++++++++++++++++++++++++++++++++++++++
  src/file_io.h    |  16 +++
  src/validation.c | 152 +++++++++++++++++++++++++++
  src/validation.h |  13 +++
  4 files changed, 490 insertions(+)
-commit d7a4b70 | 2026-12-25 19:36:26 +0300 | Buse | Merge branch 'main' of https://github.com/barutcudilarazeynep/Banking-System-SQA
-commit c408eb1 | 2026-12-25 19:34:50 +0300 | Buse | Add transaction module
+
+commit d7a4b70428b6352e12014216a48ac7a68227a177
+Merge: c408eb1 80872da
+Author: Buse <utanganelifbuse@gmail.com>
+Date:   2026-12-25 19:36:26 +0300
+
+    Merge branch 'main' of https://github.com/barutcudilarazeynep/Banking-System-SQA
+
+commit c408eb151b98a1bf916640478c861874c030eb76
+Author: Buse <utanganelifbuse@gmail.com>
+Date:   2026-12-25 19:34:50 +0300
+
+    Add transaction module
 
  src/transaction.c | 188 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
  src/transaction.h |  37 +++++++++++
  2 files changed, 225 insertions(+)
-commit 80872da | 2026-12-25 19:29:55 +0300 | berraaydinn | Add main program, account and session modules
+
+commit 80872dafc2d700d64599a5e4fcb6529f32d85563
+Author: berraaydinn <aydinnberraa7@gmail.com>
+Date:   2026-12-25 19:29:55 +0300
+
+    Add main program, account and session modules
 
  .gitattributes |   4 +
  .gitignore     |  61 ++---------
@@ -339,7 +469,12 @@ commit 80872da | 2026-12-25 19:29:55 +0300 | berraaydinn | Add main program, acc
  src/session.c  |  67 ++++++++++++
  src/session.h  |  22 ++++
  9 files changed, 686 insertions(+), 54 deletions(-)
-commit c87d622 | 2026-12-25 18:40:21 +0300 | barutcudilarazeynep | Initial commit
+
+commit c87d6226ae857d0a6900b947a6346d096c0d0973
+Author: barutcudilarazeynep <barutcudilarazeynep@gmail.com>
+Date:   2026-12-25 18:40:21 +0300
+
+    Initial commit
 
  .gitignore | 55 +++++++++++++++++++++++++++++++++++++++++++++++++++++++
  README.md  |  2 ++
