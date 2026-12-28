@@ -1,4 +1,33 @@
-commit 7535b6fbbbc6e7d50a5164671b3f651fab7005ab (HEAD -> main, origin/main, origin/HEAD)
+commit 6e7737191bf3f5389f578df201775dd0b8953452 (HEAD -> main, origin/main, origin/HEAD)
+Author: berraaydinn <aydinnberraa7@gmail.com>
+Date:   2026-12-28 21:52:46 +0300
+
+    Update Windows test notes
+
+ docs/RTM.md       | 2 +-
+ docs/TEST_PLAN.md | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+commit 904285cc24b14da19cc334f1af4f3fcf426b408c
+Author: berraaydinn <aydinnberraa7@gmail.com>
+Date:   2026-12-28 20:58:22 +0300
+
+    Record joint test walkthrough
+
+ docs/FINAL_REPORT.docx   | Bin 362723 -> 362774 bytes
+ team/PAIR_PROGRAMMING.md |   7 +++++--
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+
+commit 10a45cbb34a4c2c45f78ab82996e632c8b75090a
+Author: berraaydinn <aydinnberraa7@gmail.com>
+Date:   2026-12-28 20:52:58 +0300
+
+    Update commit history
+
+ team/commit_history.txt | 27 ++++++++++++++++++++++++++-
+ 1 file changed, 26 insertions(+), 1 deletion(-)
+
+commit 7535b6fbbbc6e7d50a5164671b3f651fab7005ab
 Author: berraaydinn <aydinnberraa7@gmail.com>
 Date:   2026-12-28 20:52:50 +0300
 
