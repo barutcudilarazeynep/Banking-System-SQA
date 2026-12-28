@@ -200,4 +200,4 @@ Test records: [TEST_CASES.md](TEST_CASES.md). Logs: `results/logs/`.
 - No rule is without a test.
 - "Account list is full" cannot happen through real input: only 99999 different account numbers exist and the list holds 100000. It is checked at module level only (TC-C20).
 - A full session history (10000 changes) is checked at module level (TC-H02, TC-C21, TC-C22), not through the console.
-- The program was not executed on a physical Windows computer while preparing this package (see the limitations in the final report).
+- The program was also tested on a physical Windows computer on 28 December 2026. The Windows console code page failure branches are not tested (see the limitations in the final report).

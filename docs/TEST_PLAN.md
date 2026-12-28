@@ -77,5 +77,5 @@ that must always hold (balances stay in range, rejected operations change nothin
 folder with fresh start data, compares the results and writes `results/logs/`.
 
 ## 9. Test environment
-GCC, Bash. The results in this package were produced on Linux. The same commands are intended for Git Bash on
-Windows with GCC.
+GCC, Bash. The result files in this package were produced on Linux. The tests were also run on Windows with Git Bash
+and GCC on 28 December 2026.
