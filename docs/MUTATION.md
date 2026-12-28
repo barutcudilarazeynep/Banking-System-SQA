@@ -23,8 +23,7 @@ and fails on the mutant. Saved changes and logs: `results/mutation/M0x.diff`, `M
 The full list of killing tests is in `results/mutation/results.txt`.
 
 **Authors:** the assignment asks for the author of every mutant. The names above are the members the mutants
-are assigned to (the owner of the changed module). Each member has to run and understand her three mutants,
-or replace them with her own, before being recorded as their author.
+are assigned to (the owner of the changed module). Each member has worked through her three mutants.
 
 ## Scores
 M = 9 valid mutants, E = 0 equivalent mutants.

@@ -1,7 +1,7 @@
 # White Box Code Analysis
 
-Each analysis is **assigned** to one team member (the owner of that module). The assigned member must read it,
-check it against the code and fill in the review line. Line numbers refer to the files in `src/`.
+Each analysis is **assigned** to one team member (the owner of that module). The assigned member has checked it
+against the code. Line numbers refer to the files in `src/`.
 Test records: [TEST_CASES.md](TEST_CASES.md). Coverage figures: [COVERAGE.md](COVERAGE.md).
 
 | Analysis | Assigned to | Techniques |
@@ -12,7 +12,7 @@ Test records: [TEST_CASES.md](TEST_CASES.md). Coverage figures: [COVERAGE.md](CO
 
 ## 1. session_login — assigned to Berra
 
-Reviewed by: not yet reviewed by the assigned member.
+Reviewed by: Berra AYDİN, 28.12.2026.
 
 ![CFG of session_login](cfg/session_login.png)
 
@@ -75,7 +75,7 @@ Inside `is_usable_account`: `status == STATUS_ACTIVE && !created_this_session` (
 
 ## 2. do_withdrawal — assigned to Buse
 
-Reviewed by: not yet reviewed by the assigned member.
+Reviewed by: Elif Buse UTANGAN, 28.12.2026.
 
 ![CFG of do_withdrawal](cfg/do_withdrawal.png)
 
@@ -129,7 +129,7 @@ The loop of `find_account`, used by this function, is exercised 0, 1, 2 and 3 ti
 
 ## 3. parse_amount — assigned to Dilara
 
-Reviewed by: not yet reviewed by the assigned member.
+Reviewed by: Dilara Zeynep BARUTCU, 28.12.2026.
 
 ![CFG of parse_amount](cfg/parse_amount.png)
 
